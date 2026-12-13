@@ -491,15 +491,15 @@ function nn(i){return (i<9?'0':'')+(i+1)}
 function dur(i){return Math.max(5,S[i].c.split(' ').length/2.5+1.5)}
 function bar(){var b=$('vbar');b.innerHTML='';S.forEach(function(s,k){var e=document.createElement('i');if(k<idx)e.className='done';else if(k===idx){e.className='now';e.style.setProperty('--d',dur(k)+'s');e.style.setProperty('--ps',playing?'running':'paused')}b.appendChild(e)})}
 function show(i){idx=i;var s=S[i];$('vicon').innerHTML=I[s.i];$('vtitle').textContent=s.t;$('vcap').textContent=s.c;var sc=$('vscreen');sc.classList.remove('in');void sc.offsetWidth;sc.classList.add('in');bar();$('vtime').textContent=(i+1)+' de '+S.length}
-function stopAll(){clearTimeout(tm);au.pause();au.onended=null;au.onerror=null;if(ss)ss.cancel()}
-function tryOwn(i,go,fail){var k=0;function nxt(){if(k>=EXT.length){fail();return}au.onerror=function(){k++;nxt()};au.onended=go;au.src='voz-'+nn(i)+'.'+EXT[k];var p=au.play();if(p&&p.catch)p.catch(function(){k++;nxt()})}nxt()}
+function stopAll(){clearTimeout(tm);au.pause();au.onended=null;au.onerror=null;au.onplaying=null;if(ss)ss.cancel()}
+function tryOwn(i,go,fail){var k=0;function nxt(){if(k>=EXT.length){fail();return}au.onerror=function(){k++;nxt()};au.onended=go;au.onplaying=function(){own=true};au.src='voz-'+nn(i)+'.'+EXT[k];var p=au.play();if(p&&p.catch)p.catch(function(){k++;nxt()})}nxt()}
 function vlabel(){var b=$('vvoice');b.setAttribute('aria-pressed',String(voice));b.textContent=voice?'Voz: ligada':'Voz: desligada'}
 function ptVoice(){if(!ss)return null;var v=ss.getVoices(),k;for(k=0;k<v.length;k++)if(/^pt[-_]PT/i.test(v[k].lang))return v[k];for(k=0;k<v.length;k++)if(/^pt/i.test(v[k].lang))return v[k];return null}
 function speakText(t){return t.replace(/(\d) (\d{3})/g,'$1$2')}
 function run(){var my=++tok;stopAll();show(idx);
 var go=function(){if(my!==tok||!playing)return;if(idx<S.length-1){idx++;run()}else{playing=false;ended=true;$('vplay').textContent='Ver outra vez';bar()}};
 var fb=function(){if(my!==tok)return;clearTimeout(tm);var v=voice&&ptVoice();if(voice&&!v&&!own)$('vvoice').textContent='Voz indisponível neste aparelho';if(v){var u=new SpeechSynthesisUtterance(speakText(S[idx].c));u.lang=v.lang;u.voice=v;u.rate=.95;u.onend=go;u.onerror=go;ss.speak(u);tm=setTimeout(go,dur(idx)*2000)}else{tm=setTimeout(go,dur(idx)*1000)}};
-if(voice&&own){tm=setTimeout(go,120000);tryOwn(idx,go,fb)}else fb()}
+if(voice){tm=setTimeout(go,120000);tryOwn(idx,go,fb)}else fb()}
 function play(){if(ended){idx=0;ended=false}playing=true;$('vplay').textContent='Pausar';run()}
 function pause(){playing=false;tok++;stopAll();$('vplay').textContent='Continuar';bar()}
 $('vplay').addEventListener('click',function(){playing?pause():play()});
