@@ -661,7 +661,7 @@ var url=location.origin+location.pathname;
 function cp(){var m=$('shmsg');if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){m.textContent='Link copiado.'},function(){m.textContent=url})}else m.textContent=url}
 $('cpbtn').addEventListener('click',cp);
 if(navigator.share){$('shbtn').addEventListener('click',function(){navigator.share({title:'Day One Method',text:'Day One Method: a minha transformação e as ferramentas que usei. Gratuito.',url:url}).catch(function(){})})}else{$('shbtn').hidden=true}
-var FEEDBACK_URL='';
+var FEEDBACK_URL='https://forms.gle/FF1GbNBb5yUNW54n8';
 if(FEEDBACK_URL){$('fbbtn').href=FEEDBACK_URL;[].forEach.call(document.querySelectorAll('[data-fb]'),function(e){e.hidden=false})}
 
 })();
