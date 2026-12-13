@@ -131,7 +131,7 @@ body::before{background:var(--night)}
 @media print{.nav,.tape,.hero .btns,.lock,#instalar,.skip{display:none!important}body,html{background:#fff;color:#000}.hero{background:#fff;color:#000}.hero h1{color:#000}.card,details{break-inside:avoid}}
 
 .vid{background:var(--night);color:#fff;border-radius:1rem;overflow:hidden;max-width:46rem}
-.vscreen{aspect-ratio:16/9;min-height:15.5rem;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:.6rem;padding:1.4rem 1.6rem}
+.vscreen{min-height:17rem;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:.6rem;padding:1.4rem 1.6rem}
 .vicon{width:3.4rem;height:3.4rem;fill:none;stroke:var(--hot);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .vtitle{font:800 clamp(1.7rem,6.5vw,2.7rem) "Bricolage Grotesque",system-ui,sans-serif;color:var(--hot);line-height:1.05}
 .vcap{font-size:clamp(1rem,3.4vw,1.25rem);max-width:34rem;color:#e4e9ff;line-height:1.5}
@@ -148,6 +148,9 @@ body::before{background:var(--night)}
 .vctl .cap{color:#aab6ee;margin:0 0 0 auto}
 #vtext p{margin:.7rem 0 0;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){.vscreen.in>*{animation:none}.vbar i.now::after{animation:none;transform:none}}
+.wrap{padding-left:max(1.25rem,env(safe-area-inset-left,0px));padding-right:max(1.25rem,env(safe-area-inset-right,0px))}
+.vid{width:100%}
+@media (max-width:30rem){.vscreen{padding:1.2rem 1.1rem;gap:.5rem}.vicon{width:2.8rem;height:2.8rem}.vctl{padding:.8rem}.vctl .btn{flex:1 1 auto;text-align:center}.vctl .cap{margin:0 auto;width:100%;text-align:center}}
 </style>
 </head>
 <body>
@@ -159,7 +162,7 @@ body::before{background:var(--night)}
 <p class="brand">Day One Method</p>
 <h1>Lock in.</h1>
 <p class="lead">Tudo começou no dia em que olhei para mim e decidi mudar. Esse foi o meu Dia 1. Aqui está o que fiz, as ferramentas que usei e um sítio para começares o teu.</p>
-<div class="btns"><a class="btn" href="#comeca">Começa aqui</a><a class="btn alt" href="#video">Ver o vídeo (2 min)</a></div>
+<div class="btns"><a class="btn" href="#comeca">Começa aqui</a><a class="btn alt" href="#apresentacao">Ver a apresentação (2 min)</a></div>
 </div>
 <svg class="lock big-lock" id="herolock" viewBox="0 0 100 130" aria-hidden="true"><path class="sh" d="M30 62V42a20 20 0 0 1 40 0v20"/><rect class="bd" x="16" y="60" width="68" height="62" rx="10"/><circle class="kh" cx="50" cy="86" r="7"/><rect class="kh" x="47" y="90" width="6" height="16" rx="2"/></svg>
 </div>
@@ -167,17 +170,17 @@ body::before{background:var(--night)}
 <div class="tape" aria-hidden="true"></div>
 <div class="manifest"><div class="wrap">Sem fórmulas mágicas. Sem promessas. Só decisão e rotina.</div></div>
 
-<nav class="nav" aria-label="Secções"><div class="wrap"><a href="#video">Vídeo</a><a href="#comeca">Começa aqui</a><a href="#historia">História</a><a href="#fiz">O que eu fiz</a><a href="#treino">Treino</a><a href="#ferramentas">Ferramentas</a><a href="#perguntas">Perguntas</a><a href="#glossario">Glossário</a><a href="#alerta">Sinais de alerta</a><a href="#fontes">Fontes</a><a href="#instalar">Instalar</a></div></nav>
+<nav class="nav" aria-label="Secções"><div class="wrap"><a href="#apresentacao">Apresentação</a><a href="#comeca">Começa aqui</a><a href="#historia">História</a><a href="#fiz">O que eu fiz</a><a href="#treino">Treino</a><a href="#ferramentas">Ferramentas</a><a href="#perguntas">Perguntas</a><a href="#glossario">Glossário</a><a href="#alerta">Sinais de alerta</a><a href="#fontes">Fontes</a><a href="#instalar">Instalar</a></div></nav>
 <main class="wrap">
-<section id="video">
+<section id="apresentacao">
 <h2>O Day One Method em 2 minutos</h2>
-<p>Se não tens tempo para explorar tudo, vê isto. É um vídeo animado e curto com o essencial: a história, o processo, as ferramentas e os avisos. Podes ligar a voz, e o texto aparece sempre no ecrã.</p>
-<div class="vid" id="vid" role="group" aria-label="Vídeo animado sobre o Day One Method">
+<p>Se não tens tempo para explorar tudo, começa por aqui. É uma apresentação animada e curta com o essencial: a história, o processo, as ferramentas e os avisos. A voz está ligada e o texto aparece sempre no ecrã.</p>
+<div class="vid" id="vid" role="group" aria-label="Apresentação animada sobre o Day One Method">
 <div class="vscreen" id="vscreen"><svg class="vicon" id="vicon" viewBox="0 0 24 24" aria-hidden="true"></svg><div class="vtitle" id="vtitle"></div><div class="vcap" id="vcap"></div></div>
 <div class="vbar" id="vbar" aria-hidden="true"></div>
 <div class="vctl"><button class="btn" id="vprev" type="button">Anterior</button><button class="btn" id="vplay" type="button">Ver</button><button class="btn" id="vnext" type="button">Seguinte</button><button class="btn alt" id="vvoice" type="button" aria-pressed="true">Voz: ligada</button><span class="cap" id="vtime"></span></div>
 </div>
-<details><summary>Ler o texto do vídeo</summary><div id="vtext"></div></details>
+<details><summary>Ler o texto da apresentação</summary><div id="vtext"></div></details>
 </section>
 
 <section id="comeca">
@@ -508,7 +511,8 @@ $('vnext').addEventListener('click',function(){idx=Math.min(S.length-1,idx+1);pl
 $('vvoice').addEventListener('click',function(){if(!voice){if(!own&&!ptVoice()){$('vvoice').textContent='Sem voz em português';return}voice=true}else voice=false;vlabel();if(playing)run()});
 var tx=$('vtext');S.forEach(function(s){var p=document.createElement('p'),b=document.createElement('strong');b.textContent=s.t+' ';p.appendChild(b);p.appendChild(document.createTextNode(s.c));tx.appendChild(p)});
 if(ss&&ss.addEventListener)ss.addEventListener('voiceschanged',function(){});
-show(0);
+function fit(){var sc=$('vscreen'),m=0,k,s;sc.style.minHeight='0px';for(k=0;k<S.length;k++){s=S[k];$('vicon').innerHTML=I[s.i];$('vtitle').textContent=s.t;$('vcap').textContent=s.c;m=Math.max(m,sc.offsetHeight||0)}s=S[idx];$('vicon').innerHTML=I[s.i];$('vtitle').textContent=s.t;$('vcap').textContent=s.c;if(m)sc.style.minHeight=m+'px'}
+show(0);fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);var rt;if(window.addEventListener)window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(fit,150)});
 EXT.forEach(function(e){if(!window.fetch)return;fetch('voz-01.'+e,{method:'HEAD'}).then(function(r){if(r.ok&&!own){own=true}}).catch(function(){})});
 })();
 </script>
