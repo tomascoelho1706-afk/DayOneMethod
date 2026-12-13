@@ -542,7 +542,7 @@ var S=[
 {t:'Treino',c:'Eu treinava em push, pull e legs. O ginásio ajuda, mas não é o principal, e também podes treinar em casa.',i:'dumb'},
 {t:'Comida',c:'Contei calorias e defini uma janela de comer. Isto é opcional, só para adultos sem problemas de saúde, e deve ser falado antes com um médico.',i:'food'},
 {t:'Acompanhar',c:'Peso e fotos, sempre pela média da semana. Se falhares um dia, o mundo não acaba: retoma no seguinte.',i:'chart'},
-{t:'Ferramentas',c:'Na app tens o cadeado do dia, a calculadora, a escada de passos, a hora de deitar e o guia de treino.',i:'check'},
+{t:'Ferramentas',c:'Na app tens o cadeado do dia e o calendário, o registo de treino, a calculadora, a escada de passos, a hora de deitar e a biblioteca de exercícios.',i:'check'},
 {t:'Cuida de ti',c:'Não sou profissional de saúde. Se tens uma doença, dor, tonturas ou te sentes mal com a comida ou com o corpo, fala com um médico. SNS 24: 808 24 24 24.',i:'cross'},
 {t:'Decide hoje.',c:'É gratuito e sem fins comerciais. Começa na secção «Começa aqui» e repete amanhã.',i:'lock'}];
 var idx=0,playing=false,ended=false,voice=true,own=false,tm=null,tok=0,ss=window.speechSynthesis,au=new Audio(),EXT=['m4a','mp3'];
@@ -661,7 +661,7 @@ var url=location.origin+location.pathname;
 function cp(){var m=$('shmsg');if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){m.textContent='Link copiado.'},function(){m.textContent=url})}else m.textContent=url}
 $('cpbtn').addEventListener('click',cp);
 if(navigator.share){$('shbtn').addEventListener('click',function(){navigator.share({title:'Day One Method',text:'Day One Method: a minha transformação e as ferramentas que usei. Gratuito.',url:url}).catch(function(){})})}else{$('shbtn').hidden=true}
-var FEEDBACK_URL='https://forms.gle/FF1GbNBb5yUNW54n8';
+var FEEDBACK_URL='';
 if(FEEDBACK_URL){$('fbbtn').href=FEEDBACK_URL;[].forEach.call(document.querySelectorAll('[data-fb]'),function(e){e.hidden=false})}
 
 })();
