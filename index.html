@@ -129,6 +129,25 @@ body::before{background:var(--night)}
 .nojs{padding:1rem;background:var(--hot);color:#0a1130;text-align:center;font:500 1rem "Bricolage Grotesque",system-ui,sans-serif}
 @media (max-width:22rem){.hero h1{font-size:3.6rem}.wrap{padding:0 1rem}}
 @media print{.nav,.tape,.hero .btns,.lock,#instalar,.skip{display:none!important}body,html{background:#fff;color:#000}.hero{background:#fff;color:#000}.hero h1{color:#000}.card,details{break-inside:avoid}}
+
+.vid{background:var(--night);color:#fff;border-radius:1rem;overflow:hidden;max-width:46rem}
+.vscreen{aspect-ratio:16/9;min-height:15.5rem;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:.6rem;padding:1.4rem 1.6rem}
+.vicon{width:3.4rem;height:3.4rem;fill:none;stroke:var(--hot);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.vtitle{font:800 clamp(1.7rem,6.5vw,2.7rem) "Bricolage Grotesque",system-ui,sans-serif;color:var(--hot);line-height:1.05}
+.vcap{font-size:clamp(1rem,3.4vw,1.25rem);max-width:34rem;color:#e4e9ff;line-height:1.5}
+.vscreen.in>*{animation:vin .5s ease both}.vscreen.in>:nth-child(2){animation-delay:.08s}.vscreen.in>:nth-child(3){animation-delay:.16s}
+@keyframes vin{from{opacity:0;transform:translateY(10px)}}
+.vbar{display:flex;gap:3px;padding:0 1rem}
+.vbar i{flex:1;height:4px;background:#2a3566;border-radius:2px;overflow:hidden;position:relative}
+.vbar i.done{background:var(--hot)}
+.vbar i.now::after{content:"";position:absolute;inset:0;background:var(--hot);transform-origin:left;animation:vfill var(--d) linear both;animation-play-state:var(--ps,paused)}
+@keyframes vfill{from{transform:scaleX(0)}}
+.vctl{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;padding:1rem}
+.vctl .btn{padding:.6rem 1rem;background:var(--hot);color:#0a1130}
+.vctl .btn.alt{background:transparent;color:#fff;border:1.5px solid #5d6bb0}
+.vctl .cap{color:#aab6ee;margin:0 0 0 auto}
+#vtext p{margin:.7rem 0 0;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){.vscreen.in>*{animation:none}.vbar i.now::after{animation:none;transform:none}}
 </style>
 </head>
 <body>
@@ -140,7 +159,7 @@ body::before{background:var(--night)}
 <p class="brand">Day One Method</p>
 <h1>Lock in.</h1>
 <p class="lead">Tudo começou no dia em que olhei para mim e decidi mudar. Esse foi o meu Dia 1. Aqui está o que fiz, as ferramentas que usei e um sítio para começares o teu.</p>
-<div class="btns"><a class="btn" href="#comeca">Começa aqui</a><a class="btn alt" href="#historia">Ler a minha história</a></div>
+<div class="btns"><a class="btn" href="#comeca">Começa aqui</a><a class="btn alt" href="#video">Ver o vídeo (2 min)</a></div>
 </div>
 <svg class="lock big-lock" id="herolock" viewBox="0 0 100 130" aria-hidden="true"><path class="sh" d="M30 62V42a20 20 0 0 1 40 0v20"/><rect class="bd" x="16" y="60" width="68" height="62" rx="10"/><circle class="kh" cx="50" cy="86" r="7"/><rect class="kh" x="47" y="90" width="6" height="16" rx="2"/></svg>
 </div>
@@ -148,8 +167,19 @@ body::before{background:var(--night)}
 <div class="tape" aria-hidden="true"></div>
 <div class="manifest"><div class="wrap">Sem fórmulas mágicas. Sem promessas. Só decisão e rotina.</div></div>
 
-<nav class="nav" aria-label="Secções"><div class="wrap"><a href="#comeca">Começa aqui</a><a href="#historia">História</a><a href="#fiz">O que eu fiz</a><a href="#treino">Treino</a><a href="#ferramentas">Ferramentas</a><a href="#perguntas">Perguntas</a><a href="#glossario">Glossário</a><a href="#alerta">Sinais de alerta</a><a href="#fontes">Fontes</a><a href="#instalar">Instalar</a></div></nav>
+<nav class="nav" aria-label="Secções"><div class="wrap"><a href="#video">Vídeo</a><a href="#comeca">Começa aqui</a><a href="#historia">História</a><a href="#fiz">O que eu fiz</a><a href="#treino">Treino</a><a href="#ferramentas">Ferramentas</a><a href="#perguntas">Perguntas</a><a href="#glossario">Glossário</a><a href="#alerta">Sinais de alerta</a><a href="#fontes">Fontes</a><a href="#instalar">Instalar</a></div></nav>
 <main class="wrap">
+<section id="video">
+<h2>O Day One Method em 2 minutos</h2>
+<p>Se não tens tempo para explorar tudo, vê isto. É um vídeo animado e curto com o essencial: a história, o processo, as ferramentas e os avisos. Podes ligar a voz, e o texto aparece sempre no ecrã.</p>
+<div class="vid" id="vid" role="group" aria-label="Vídeo animado sobre o Day One Method">
+<div class="vscreen" id="vscreen"><svg class="vicon" id="vicon" viewBox="0 0 24 24" aria-hidden="true"></svg><div class="vtitle" id="vtitle"></div><div class="vcap" id="vcap"></div></div>
+<div class="vbar" id="vbar" aria-hidden="true"></div>
+<div class="vctl"><button class="btn" id="vprev" type="button">Anterior</button><button class="btn" id="vplay" type="button">Ver</button><button class="btn" id="vnext" type="button">Seguinte</button><button class="btn alt" id="vvoice" type="button" aria-pressed="false">Voz: desligada</button><span class="cap" id="vtime"></span></div>
+</div>
+<details><summary>Ler o texto do vídeo</summary><div id="vtext"></div></details>
+</section>
+
 <section id="comeca">
 <h2>Começa aqui</h2>
 <p>Decidir é o primeiro passo, e ainda nem precisas de mexer na comida nem no treino. Segue esta ordem, ao teu ritmo. Se tens uma doença ou tomas medicação, começa por falar com um médico.</p>
@@ -439,6 +469,43 @@ $('installbtn').addEventListener('click',function(){if(!dp)return;dp.prompt();dp
 window.addEventListener('appinstalled',function(){$('installbtn').hidden=true});
 if(matchMedia('(display-mode: standalone)').matches||navigator.standalone){$('installhelp').hidden=true;$('installed').hidden=false}
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+})();
+</script>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+var I={lock:'<path d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="5" y="11" width="14" height="10" rx="2"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M18 6l-2.5 2.5M8.5 15.5L6 18"/>',moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',stairs:'<path d="M3 20h5v-5h5v-5h5V5h3"/>',dumb:'<path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/>',food:'<path d="M5 3v8a3 3 0 0 0 6 0V3M8 3v18M17 3c-2 2-3 5-3 8h3v10"/>',chart:'<path d="M3 17l5-5 4 4 8-9"/>',check:'<path d="M5 12l4 4 10-10"/>',cross:'<path d="M12 5v14M5 12h14"/>'};
+var S=[
+{t:'Lock in.',c:'O Day One Method é a história de uma decisão e as ferramentas para começares a tua.',i:'lock'},
+{t:'Quem sou eu',c:'Sou o Tomás, tenho 18 anos. Comecei a treinar aos 16 e, durante muito tempo, não vi resultados.',i:'user'},
+{t:'O Dia 1',c:'Um dia decidi mudar. Passei a levar a sério o treino, a comida, o sono e o descanso.',i:'spark'},
+{t:'Sono',c:'Oito horas e meia de sono. A última refeição, duas horas antes de dormir.',i:'moon'},
+{t:'Passos',c:'Começa nos 8 000 passos por dia e sobe 1 000 por semana, até 15 000 no máximo.',i:'stairs'},
+{t:'Treino',c:'Eu treinava em push, pull e legs. O ginásio ajuda, mas não é o principal, e também podes treinar em casa.',i:'dumb'},
+{t:'Comida',c:'Contei calorias e defini uma janela de comer. Isto é opcional, só para adultos sem problemas de saúde, e deve ser falado antes com um médico.',i:'food'},
+{t:'Acompanhar',c:'Peso e fotos, sempre pela média da semana. Se falhares um dia, o mundo não acaba: retoma no seguinte.',i:'chart'},
+{t:'Ferramentas',c:'Na app tens o cadeado do dia, a calculadora, a escada de passos, a hora de deitar e o guia de treino.',i:'check'},
+{t:'Cuida de ti',c:'Não sou profissional de saúde. Se tens uma doença, dor, tonturas ou te sentes mal com a comida ou com o corpo, fala com um médico. SNS 24: 808 24 24 24.',i:'cross'},
+{t:'Decide hoje.',c:'É gratuito e sem fins comerciais. Começa na secção «Começa aqui» e repete amanhã.',i:'lock'}];
+var idx=0,playing=false,ended=false,voice=false,tm=null,tok=0,ss=window.speechSynthesis;
+function dur(i){return Math.max(5,S[i].c.split(' ').length/2.5+1.5)}
+function bar(){var b=$('vbar');b.innerHTML='';S.forEach(function(s,k){var e=document.createElement('i');if(k<idx)e.className='done';else if(k===idx){e.className='now';e.style.setProperty('--d',dur(k)+'s');e.style.setProperty('--ps',playing?'running':'paused')}b.appendChild(e)})}
+function show(i){idx=i;var s=S[i];$('vicon').innerHTML=I[s.i];$('vtitle').textContent=s.t;$('vcap').textContent=s.c;var sc=$('vscreen');sc.classList.remove('in');void sc.offsetWidth;sc.classList.add('in');bar();$('vtime').textContent=(i+1)+' de '+S.length}
+function stopAll(){clearTimeout(tm);if(ss)ss.cancel()}
+function ptVoice(){if(!ss)return null;var v=ss.getVoices(),k;for(k=0;k<v.length;k++)if(/^pt[-_]PT/i.test(v[k].lang))return v[k];for(k=0;k<v.length;k++)if(/^pt/i.test(v[k].lang))return v[k];return null}
+function speakText(t){return t.replace(/(\d) (\d{3})/g,'$1$2')}
+function run(){var my=++tok;stopAll();show(idx);
+var go=function(){if(my!==tok||!playing)return;if(idx<S.length-1){idx++;run()}else{playing=false;ended=true;$('vplay').textContent='Ver outra vez';bar()}};
+var v=voice&&ptVoice();
+if(v){var u=new SpeechSynthesisUtterance(speakText(S[idx].c));u.lang=v.lang;u.voice=v;u.rate=.95;u.onend=go;u.onerror=go;ss.speak(u);tm=setTimeout(go,dur(idx)*2000)}else{tm=setTimeout(go,dur(idx)*1000)}}
+function play(){if(ended){idx=0;ended=false}playing=true;$('vplay').textContent='Pausar';run()}
+function pause(){playing=false;tok++;stopAll();$('vplay').textContent='Continuar';bar()}
+$('vplay').addEventListener('click',function(){playing?pause():play()});
+$('vprev').addEventListener('click',function(){ended=false;idx=Math.max(0,idx-1);playing?run():show(idx)});
+$('vnext').addEventListener('click',function(){idx=Math.min(S.length-1,idx+1);playing?run():show(idx)});
+$('vvoice').addEventListener('click',function(){var b=$('vvoice');if(!voice){if(!ptVoice()){b.textContent='Sem voz em português';return}voice=true}else voice=false;b.setAttribute('aria-pressed',String(voice));b.textContent=voice?'Voz: ligada':'Voz: desligada';if(playing)run()});
+var tx=$('vtext');S.forEach(function(s){var p=document.createElement('p'),b=document.createElement('strong');b.textContent=s.t+' ';p.appendChild(b);p.appendChild(document.createTextNode(s.c));tx.appendChild(p)});
+if(ss&&ss.addEventListener)ss.addEventListener('voiceschanged',function(){});
+show(0);
 })();
 </script>
 </body>
