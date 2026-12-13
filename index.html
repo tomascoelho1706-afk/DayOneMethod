@@ -151,6 +151,27 @@ body::before{background:var(--night)}
 .wrap{padding-left:max(1.25rem,env(safe-area-inset-left,0px));padding-right:max(1.25rem,env(safe-area-inset-right,0px))}
 .vid{width:100%}
 @media (max-width:30rem){.vscreen{padding:1.2rem 1.1rem;gap:.5rem}.vicon{width:2.8rem;height:2.8rem}.vctl{padding:.8rem}.vctl .btn{flex:1 1 auto;text-align:center}.vctl .cap{margin:0 auto;width:100%;text-align:center}}
+
+.calnav{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin:.6rem 0 .8rem;text-transform:capitalize}
+.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:.3rem;text-align:center}
+.calgrid b{font:500 .8rem "Bricolage Grotesque",system-ui,sans-serif;color:var(--mute)}
+.calgrid span{padding:.55rem 0;border-radius:.4rem;font-size:.95rem;border:1.5px solid transparent}
+.calgrid .on{background:var(--hot);color:#0a1130;font-weight:600}
+.calgrid .td{border-color:var(--acc)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:.8rem;padding:.5rem 0;border-bottom:1px solid var(--line);font-size:1rem}
+.mini{font:500 .9rem "Bricolage Grotesque",system-ui,sans-serif;padding:.4rem .8rem;border-radius:.4rem;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;min-height:40px}
+textarea{width:100%;min-height:8rem;font:inherit;font-size:.9rem;padding:.6rem;border:1px solid var(--line);border-radius:.5rem;background:var(--bg);color:var(--ink)}
+.exg{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.8rem}
+.exc{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:.7rem;padding:.7rem}
+.exc svg{width:100%;height:auto;display:block;margin-bottom:.4rem}
+.exc svg .b,.exc svg .h{fill:none;stroke:var(--acc);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.exc svg .q{fill:none;stroke:var(--ink);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.exc svg .g{fill:none;stroke:var(--line);stroke-width:2;stroke-linecap:round}
+.exc figcaption strong{display:block;font:500 1.05rem "Bricolage Grotesque",system-ui,sans-serif}
+.exc figcaption span{display:block;color:var(--mute);font-size:1rem;line-height:1.45}
+.qr{margin:1.2rem 0 0}
+.qr .qrimg{width:11rem;height:11rem;display:block;border-radius:.6rem}
+.qr figcaption{margin-top:.6rem;color:var(--mute);font-size:.95rem;max-width:22rem}
 </style>
 </head>
 <body>
@@ -170,7 +191,7 @@ body::before{background:var(--night)}
 <div class="tape" aria-hidden="true"></div>
 <div class="manifest"><div class="wrap">Sem fórmulas mágicas. Sem promessas. Só decisão e rotina.</div></div>
 
-<nav class="nav" aria-label="Secções"><div class="wrap"><a href="#apresentacao">Apresentação</a><a href="#comeca">Começa aqui</a><a href="#historia">História</a><a href="#fiz">O que eu fiz</a><a href="#treino">Treino</a><a href="#ferramentas">Ferramentas</a><a href="#perguntas">Perguntas</a><a href="#glossario">Glossário</a><a href="#alerta">Sinais de alerta</a><a href="#fontes">Fontes</a><a href="#instalar">Instalar</a></div></nav>
+<nav class="nav" aria-label="Secções"><div class="wrap"><a href="#apresentacao">Apresentação</a><a href="#comeca">Começa aqui</a><a href="#historia">História</a><a href="#fiz">O que eu fiz</a><a href="#treino">Treino</a><a href="#ferramentas">Ferramentas</a><a href="#registo">Registo</a><a href="#perguntas">Perguntas</a><a href="#glossario">Glossário</a><a href="#alerta">Sinais de alerta</a><a href="#fontes">Fontes</a><a href="#partilhar">Partilhar</a><a href="#opiniao" data-fb hidden>Opinião</a><a href="#instalar">Instalar</a></div></nav>
 <main class="wrap">
 <section id="apresentacao">
 <h2>O Day One Method em 2 minutos</h2>
@@ -240,25 +261,12 @@ body::before{background:var(--night)}
 
 <div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h5v-5h5v-5h5V5h3"/></svg><h3>Sobrecarga progressiva</h3><p>Para o músculo crescer, precisa de um estímulo novo. Vai subindo o peso, as repetições ou as séries aos poucos e anota tudo num caderno ou numa app, para veres que estás a evoluir.</p></div>
 <div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><h3>Técnica antes de carga</h3><p>Um peso menor bem feito vale mais do que um peso maior mal feito. Se a técnica falhar, desce o peso. Se puderes, pede a alguém com formação para ver os teus exercícios.</p></div>
-<div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/></svg><h3>Séries, repetições e descanso</h3><p>Muita gente faz entre 6 e 12 repetições por série, parando um pouco antes de já não conseguir fazer mais, e descansa 1 a 3 minutos entre séries nos exercícios grandes. Vai ajustando com o tempo.</p></div>
+<div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/></svg><h3>Séries, repetições e descanso</h3><p>Muita gente faz entre 6 e 12 repetições por série, parando um pouco antes de já não conseguir fazer mais, e o descanso entre séries deve ser de 1 a 3 minutos, de acordo com a intensidade do exercício. Vai ajustando com o tempo.</p></div>
 <div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><h3>Aquecer e recuperar</h3><p>Antes de treinar, 5 a 10 minutos de aquecimento e algumas séries leves do primeiro exercício. Depois, come, bebe água e dorme: é a dormir que o corpo recupera.</p></div>
 
 <div class="card wide ex"><h3>Biblioteca de exercícios</h3>
-<p>Os exercícios principais de cada dia da divisão, com uma dica de técnica. Começa com pouco peso.</p>
-<h4>Push</h4>
-<p><strong>Supino com halteres ou barra.</strong> Omoplatas juntas, pés firmes no chão, desce com controlo até ao peito e empurra.</p>
-<p><strong>Press de ombros com halteres.</strong> Abdómen firme, sem arquear a lombar nem encolher os ombros.</p>
-<p><strong>Elevações laterais.</strong> Peso leve, cotovelos ligeiramente dobrados e sem balançar o corpo.</p>
-<p><strong>Extensão de tríceps na polia.</strong> Cotovelos junto ao corpo e extensão completa.</p>
-<h4>Pull</h4>
-<p><strong>Puxada à frente.</strong> Puxa pelos cotovelos, com o peito aberto e sem te inclinares muito para trás.</p>
-<p><strong>Remada com haltere ou barra.</strong> Coluna neutra e puxa o peso em direção à anca.</p>
-<p><strong>Rosca direta.</strong> Cotovelos fixos e sem usar as costas para subir o peso.</p>
-<h4>Legs</h4>
-<p><strong>Agachamento.</strong> Joelhos na direção dos pés, coluna neutra e desce até onde te sentires seguro.</p>
-<p><strong>Leg press.</strong> Pés firmes na plataforma e joelhos sem fechar para dentro.</p>
-<p><strong>Peso morto romeno.</strong> Joelhos ligeiramente dobrados, anca para trás e barra junto às pernas.</p>
-<p><strong>Passadas.</strong> Passos controlados, tronco direito e joelho da frente alinhado com o pé.</p></div>
+<p>Os principais exercícios de cada dia, com uma ilustração simples e uma dica de técnica. Começa com pouco peso.</p>
+<div id="libbox"></div></div>
 
 <div class="card wide"><h3>A tua sessão locked in</h3>
 <div class="lockrow" id="slrow"><svg class="lock" id="slock" viewBox="0 0 100 130" aria-hidden="true"><path class="sh" d="M30 62V42a20 20 0 0 1 40 0v20"/><rect class="bd" x="16" y="60" width="68" height="62" rx="10"/><circle class="kh" cx="50" cy="86" r="7"/><rect class="kh" x="47" y="90" width="6" height="16" rx="2"/></svg><div><div class="big" id="sltxt">Sessão por fechar</div><p class="cap" style="margin:0">Marca os quatro pontos durante o treino.</p></div></div>
@@ -337,6 +345,39 @@ body::before{background:var(--night)}
 </div>
 </section>
 
+<section id="registo">
+<h2>O meu registo</h2>
+<p class="sub">Tudo o que escreves aqui fica guardado só neste aparelho. Podes exportar os dados para os guardares ou para os passares para outro aparelho.</p>
+<div class="grid">
+<div class="card wide"><h3>Calendário dos cadeados</h3>
+<div class="calnav"><button class="mini" id="calprev" type="button">Mês anterior</button><strong id="calttl"></strong><button class="mini" id="calnext" type="button">Mês seguinte</button></div>
+<div class="calgrid" id="calgrid"></div>
+<p class="cap" id="calcnt"></p></div>
+<div class="card wide"><h3>Registo de treino</h3>
+<p>Anota o que fizeste, para veres a evolução e subires o peso ou as repetições aos poucos.</p>
+<div class="calc"><label>Exercício<input id="tex" list="exlist" autocomplete="off"></label><label>Peso (kg)<input id="tkg" type="number" inputmode="decimal" step="0.5" min="0"></label><label>Séries<input id="ts" type="number" inputmode="numeric" min="1"></label><label>Repetições<input id="tr" type="number" inputmode="numeric" min="1"></label></div>
+<datalist id="exlist"></datalist>
+<button class="btn" id="tsave" type="button">Guardar</button>
+<p class="cap" id="tmsg" aria-live="polite"></p>
+<p class="cap" id="tlast"></p>
+<div id="tlist"></div></div>
+<div class="card wide"><details><summary>Registo de peso (opcional)</summary>
+<div class="note" style="margin-top:.8rem">Pesar-se não serve a toda a gente. Se pensar no peso te causa ansiedade, ou se já tiveste problemas com a comida, não uses esta ferramenta e fala com um profissional de saúde. Pesa-te sempre nas mesmas condições e olha para a média, e não para um dia isolado.</div>
+<div class="calc"><label>Peso de hoje (kg)<input id="pkg" type="number" inputmode="decimal" step="0.1" min="20" max="300"></label></div>
+<button class="btn" id="psave" type="button">Guardar o peso de hoje</button>
+<p class="cap" id="pmsg" aria-live="polite"></p>
+<p id="pavg" style="margin:.8rem 0 .3rem"></p>
+<div id="plist"></div>
+<button class="mini" id="pclear" type="button" style="margin-top:.6rem">Apagar os registos de peso</button></details></div>
+<div class="card wide"><h3>Guardar e restaurar os teus dados</h3>
+<p>Exporta tudo (cadeados, treinos e peso) para um ficheiro, para o guardares ou o levares para outro aparelho. Para restaurar, escolhe esse ficheiro ou cola o texto e carrega em Importar. Importar substitui os registos dos mesmos dias.</p>
+<div class="btns"><button class="btn" id="xexp" type="button">Exportar</button><button class="btn" id="ximp" type="button">Importar</button></div>
+<p style="margin:.8rem 0 .3rem"><input id="xfile" type="file" accept="application/json,.json"></p>
+<textarea id="xta" hidden aria-label="Dados exportados ou a importar"></textarea>
+<p class="cap" id="xmsg" aria-live="polite"></p></div>
+</div>
+</section>
+
 <section id="perguntas">
 <h2>Perguntas frequentes</h2>
 <details><summary>Preciso de ir ao ginásio?</summary><p>Não é obrigatório. Ir ao ginásio ajuda, mas não é o principal.</p></details>
@@ -345,6 +386,7 @@ body::before{background:var(--night)}
 <details><summary>E se falhar um dia?</summary><p>O mundo não acaba. Mas mantém sempre o teu objetivo em mente e retoma no dia seguinte. Cada dia pode ser um Dia 1.</p></details>
 <details><summary>É fácil?</summary><p>É simples, mas não é fácil. Psicologicamente, exige muita motivação e força de vontade, e haverá dias em que custa mais.</p></details>
 <details><summary>Posso seguir isto se tiver uma doença ou tomar medicação?</summary><p>Fala primeiro com o teu médico. O que serviu para mim pode não servir para ti.</p></details>
+<details><summary>Onde ficam guardados os meus dados?</summary><p>No teu aparelho, e em mais lado nenhum. Podes exportá-los e importá-los na secção «O meu registo».</p></details>
 <details><summary>Tenho de pagar alguma coisa?</summary><p>Não. O Day One Method é gratuito e não tem fins comerciais.</p></details>
 <details><summary>O Tomás é treinador ou nutricionista?</summary><p>Não. Sou um jovem de 18 anos que aprendeu sozinho e partilha o que funcionou comigo.</p></details>
 </section>
@@ -394,6 +436,20 @@ body::before{background:var(--night)}
 
 </section>
 
+<section id="partilhar">
+<h2>Partilha o Day One Method</h2>
+<p>Conheces alguém a quem isto pode ajudar? Manda-lhe o link ou mostra-lhe o QR code.</p>
+<div class="btns"><button class="btn" id="shbtn" type="button">Partilhar</button><button class="btn" id="cpbtn" type="button">Copiar link</button></div>
+<p class="cap" id="shmsg" aria-live="polite"></p>
+<figure class="qr"><svg class="qrimg" xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 37 37" shape-rendering="crispEdges" role="img" aria-label="QR code para abrir o Day One Method"><rect x="-2" y="-2" width="37" height="37" fill="#fff"/><path fill="#0a1130" d="M2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM15 2h1v1h-1zM16 2h1v1h-1zM17 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM27 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM13 3h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM17 3h1v1h-1zM20 3h1v1h-1zM24 3h1v1h-1zM30 3h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM13 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM19 4h1v1h-1zM20 4h1v1h-1zM24 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM28 4h1v1h-1zM30 4h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM11 5h1v1h-1zM13 5h1v1h-1zM21 5h1v1h-1zM22 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM27 5h1v1h-1zM28 5h1v1h-1zM30 5h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM11 6h1v1h-1zM13 6h1v1h-1zM16 6h1v1h-1zM17 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM14 7h1v1h-1zM17 7h1v1h-1zM20 7h1v1h-1zM21 7h1v1h-1zM24 7h1v1h-1zM30 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM26 8h1v1h-1zM27 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM14 9h1v1h-1zM16 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM2 10h1v1h-1zM3 10h1v1h-1zM5 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM25 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM29 10h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM5 11h1v1h-1zM6 11h1v1h-1zM10 11h1v1h-1zM11 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM19 11h1v1h-1zM24 11h1v1h-1zM27 11h1v1h-1zM30 11h1v1h-1zM2 12h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM20 12h1v1h-1zM21 12h1v1h-1zM25 12h1v1h-1zM26 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM29 12h1v1h-1zM2 13h1v1h-1zM3 13h1v1h-1zM4 13h1v1h-1zM6 13h1v1h-1zM9 13h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM20 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM24 13h1v1h-1zM28 13h1v1h-1zM29 13h1v1h-1zM2 14h1v1h-1zM5 14h1v1h-1zM8 14h1v1h-1zM10 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM27 14h1v1h-1zM29 14h1v1h-1zM30 14h1v1h-1zM2 15h1v1h-1zM3 15h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM11 15h1v1h-1zM14 15h1v1h-1zM19 15h1v1h-1zM21 15h1v1h-1zM23 15h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM22 16h1v1h-1zM24 16h1v1h-1zM26 16h1v1h-1zM27 16h1v1h-1zM28 16h1v1h-1zM29 16h1v1h-1zM30 16h1v1h-1zM3 17h1v1h-1zM4 17h1v1h-1zM7 17h1v1h-1zM9 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM22 17h1v1h-1zM24 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM29 17h1v1h-1zM2 18h1v1h-1zM8 18h1v1h-1zM11 18h1v1h-1zM18 18h1v1h-1zM19 18h1v1h-1zM22 18h1v1h-1zM23 18h1v1h-1zM29 18h1v1h-1zM6 19h1v1h-1zM7 19h1v1h-1zM10 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM18 19h1v1h-1zM19 19h1v1h-1zM23 19h1v1h-1zM24 19h1v1h-1zM25 19h1v1h-1zM27 19h1v1h-1zM30 19h1v1h-1zM2 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM16 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM25 20h1v1h-1zM29 20h1v1h-1zM30 20h1v1h-1zM5 21h1v1h-1zM12 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM26 21h1v1h-1zM29 21h1v1h-1zM30 21h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM20 22h1v1h-1zM21 22h1v1h-1zM22 22h1v1h-1zM23 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM28 22h1v1h-1zM10 23h1v1h-1zM14 23h1v1h-1zM18 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM26 23h1v1h-1zM28 23h1v1h-1zM29 23h1v1h-1zM30 23h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM7 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM19 24h1v1h-1zM22 24h1v1h-1zM24 24h1v1h-1zM26 24h1v1h-1zM29 24h1v1h-1zM2 25h1v1h-1zM8 25h1v1h-1zM11 25h1v1h-1zM14 25h1v1h-1zM15 25h1v1h-1zM17 25h1v1h-1zM18 25h1v1h-1zM22 25h1v1h-1zM26 25h1v1h-1zM27 25h1v1h-1zM28 25h1v1h-1zM30 25h1v1h-1zM2 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM11 26h1v1h-1zM12 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM19 26h1v1h-1zM22 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM30 26h1v1h-1zM2 27h1v1h-1zM4 27h1v1h-1zM5 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM10 27h1v1h-1zM11 27h1v1h-1zM13 27h1v1h-1zM14 27h1v1h-1zM15 27h1v1h-1zM19 27h1v1h-1zM24 27h1v1h-1zM25 27h1v1h-1zM26 27h1v1h-1zM27 27h1v1h-1zM28 27h1v1h-1zM2 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM15 28h1v1h-1zM16 28h1v1h-1zM21 28h1v1h-1zM22 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM30 28h1v1h-1zM2 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM13 29h1v1h-1zM14 29h1v1h-1zM15 29h1v1h-1zM17 29h1v1h-1zM19 29h1v1h-1zM20 29h1v1h-1zM21 29h1v1h-1zM22 29h1v1h-1zM25 29h1v1h-1zM29 29h1v1h-1zM2 30h1v1h-1zM3 30h1v1h-1zM4 30h1v1h-1zM5 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM11 30h1v1h-1zM12 30h1v1h-1zM14 30h1v1h-1zM17 30h1v1h-1zM19 30h1v1h-1zM22 30h1v1h-1zM23 30h1v1h-1zM25 30h1v1h-1zM26 30h1v1h-1zM29 30h1v1h-1z"/></svg><figcaption>Aponta a câmara do telemóvel para abrir o site. <a href="qr-day-one-method.png" download>Guardar a imagem</a></figcaption></figure>
+</section>
+
+<section id="opiniao" data-fb hidden>
+<h2>A tua opinião conta</h2>
+<p>Este projeto melhora com o que me disseres: o que ficou confuso, o que faltou e o que te ajudou. Demora um minuto.</p>
+<a class="btn" id="fbbtn" href="#" rel="noopener">Dar a minha opinião</a>
+</section>
+
 <section id="instalar">
 <h2>Instalar a app</h2>
 <p>O Day One Method funciona no navegador e também pode ser instalado no telemóvel ou no computador, com ícone próprio e a funcionar sem internet.</p>
@@ -408,7 +464,7 @@ body::before{background:var(--night)}
 
 <section id="privacidade">
 <h2>Privacidade</h2>
-<p>Este site não tem contas, não pede dados pessoais e não tem publicidade. A checklist e a contagem de dias ficam guardadas apenas no teu telemóvel ou computador, e os valores que escreves na calculadora e na ferramenta do sono não são enviados nem guardados. Os tipos de letra são carregados a partir do Google Fonts. Se instalares a app, uma cópia do site fica guardada no teu dispositivo para funcionar sem internet.</p>
+<p>Este site não tem contas, não pede dados pessoais e não tem publicidade. A checklist, a contagem de dias e os registos de treino e de peso ficam guardados apenas no teu telemóvel ou computador e não são enviados para lado nenhum, por isso, se mudares de aparelho, usa a opção de exportar e importar. Os valores que escreves na calculadora e na ferramenta do sono não são enviados nem guardados. Os tipos de letra são carregados a partir do Google Fonts. Se instalares a app, uma cópia do site fica guardada no teu dispositivo para funcionar sem internet.</p>
 </section>
 
 <section id="aviso">
@@ -441,7 +497,7 @@ if(!(a>=18&&a<=80&&w>=35&&w<=250)){r.textContent='Confirma os valores: idade ent
 var want=w*2.20462*13,fl=m?1500:1200,k=Math.max(want,fl),p=k*.3/4,f=k*.3/9,c=k*.4/4,up=false;
 if(a>35&&f<50){f=50;c=Math.max(0,(k-p*4-450)/4);up=true}
 r.innerHTML='<div class="big">'+Math.round(k)+' kcal por dia</div>Proteína: '+Math.round(p)+' g. Gordura: '+Math.round(f)+' g. Hidratos: '+Math.round(c)+' g.'+(want<fl?'<br>Ajustei o valor para não ficares abaixo de um mínimo seguro. Para comer menos do que isto é preciso acompanhamento profissional.':'')+(up?'<br>Subi a gordura para 50 g por causa da regra dos 35 anos.':'');});
-var d=new Date().toISOString().slice(0,10),k1='dom-'+d,sv={},days=[];
+var nw=new Date(),d=nw.getFullYear()+'-'+String(nw.getMonth()+1).padStart(2,'0')+'-'+String(nw.getDate()).padStart(2,'0'),k1='dom-'+d,sv={},days=[];
 try{sv=JSON.parse(localStorage.getItem(k1)||'{}');days=JSON.parse(localStorage.getItem('dom-days')||'[]')}catch(e){}
 var bx=document.querySelectorAll('#checklist input');
 function upd(){var all=[].every.call(bx,function(b){return b.checked}),i=days.indexOf(d);
@@ -449,7 +505,7 @@ if(all&&i<0)days.push(d);if(!all&&i>=0)days.splice(i,1);
 $('daylock').classList.toggle('on',all);$('lockrow').classList.toggle('done',all);
 $('locktxt').textContent=all?'Locked in':'Ainda aberto';
 $('lockcnt').textContent=days.length?'Dias em que fechaste o cadeado neste telemóvel: '+days.length:'Marca os quatro hábitos para fechar o cadeado.';
-try{localStorage.setItem(k1,JSON.stringify(sv));localStorage.setItem('dom-days',JSON.stringify(days))}catch(e){}}
+try{localStorage.setItem(k1,JSON.stringify(sv));localStorage.setItem('dom-days',JSON.stringify(days))}catch(e){}window.dispatchEvent(new Event('domchange'))}
 [].forEach.call(bx,function(b){b.checked=!!sv[b.id];b.addEventListener('change',function(){sv[b.id]=b.checked;upd()})});upd();
 var PL={3:{0:'Corpo inteiro',2:'Corpo inteiro',4:'Corpo inteiro'},4:{0:'Superior',1:'Inferior',3:'Superior',4:'Inferior'},5:{0:'Empurrar',1:'Puxar',2:'Pernas',3:'Superior',4:'Inferior'}};
 var NT={3:'Corpo inteiro três vezes: cada músculo é trabalhado várias vezes por semana. É uma boa opção para começar.',4:'Superior e inferior duas vezes cada: o tronco e os braços num dia, as pernas no outro.',5:'Empurrar (push) é peito, ombros e tríceps. Puxar (pull) é costas e bíceps. Depois vêm as pernas (legs), e um dia superior e outro inferior.'};
@@ -514,6 +570,100 @@ if(ss&&ss.addEventListener)ss.addEventListener('voiceschanged',function(){});
 function fit(){var sc=$('vscreen'),m=0,k,s;sc.style.minHeight='0px';for(k=0;k<S.length;k++){s=S[k];$('vicon').innerHTML=I[s.i];$('vtitle').textContent=s.t;$('vcap').textContent=s.c;m=Math.max(m,sc.offsetHeight||0)}s=S[idx];$('vicon').innerHTML=I[s.i];$('vtitle').textContent=s.t;$('vcap').textContent=s.c;if(m)sc.style.minHeight=m+'px'}
 show(0);fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);var rt;if(window.addEventListener)window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(fit,150)});
 EXT.forEach(function(e){if(!window.fetch)return;fetch('voz-01.'+e,{method:'HEAD'}).then(function(r){if(r.ok&&!own){own=true}}).catch(function(){})});
+})();
+</script>
+<script>
+(function(){
+var G='<path class="g" d="M6 66H94"/>',ST='M50 18V42M50 42L42 66M50 42L58 66';
+function H(x,y){return '<circle class="h" cx="'+x+'" cy="'+y+'" r="5.5"/>'}
+function B(d){return '<path class="b" d="'+d+'"/>'}
+function Q(d){return '<path class="q" d="'+d+'"/>'}
+var LIB=[
+{g:'Push',e:[
+{n:'Supino com halteres ou barra',t:'Omoplatas juntas, pés firmes no chão, desce com controlo até ao peito e empurra.',s:Q('M14 50H84M24 50V66M76 50V66')+H(20,44)+B('M26 44H62L74 50V66M36 44V22')+Q('M22 22H50M22 17V27M50 17V27')},
+{n:'Supino inclinado com halteres',t:'Banco com uma inclinação ligeira, omoplatas juntas, e desce os halteres com controlo até à altura do peito.',s:G+Q('M20 60L54 34M30 52V66')+H(51,31)+B('M46 36L31 49L44 56V66M46 36V14')+Q('M41 14H51M41 11V17M51 11V17')},
+{n:'Aberturas com halteres',t:'Peso leve e cotovelos ligeiramente dobrados. Abre até sentires o peito esticar, sem forçar os ombros.',s:Q('M14 50H84M24 50V66M76 50V66')+H(20,44)+B('M26 44H62L74 50V66M36 44L22 26M36 44L50 26')+Q('M18 26H26M18 23V29M26 23V29M46 26H54M46 23V29M54 23V29')},
+{n:'Press de ombros com halteres',t:'Abdómen firme, sem arquear a lombar nem encolher os ombros.',s:G+H(50,12)+B(ST+'M50 22L36 22V6M50 22L64 22V6')+Q('M31 6H41M31 3V9M41 3V9M59 6H69M59 3V9M69 3V9')},
+{n:'Elevações laterais',t:'Peso leve, cotovelos ligeiramente dobrados e sem balançar o corpo.',s:G+H(50,12)+B(ST+'M50 22L24 24M50 22L76 24')+Q('M20 24H28M20 21V27M28 21V27M72 24H80M72 21V27M80 21V27')},
+{n:'Extensão de tríceps na polia',t:'Cotovelos junto ao corpo e extensão completa.',s:G+H(46,12)+B('M46 18V42M46 42L38 66M46 42L54 66M46 22L48 34L56 46')+Q('M56 46L58 4M52 4H64')},
+{n:'Flexões',t:'Corpo em linha reta, cotovelos a cerca de 45 graus do tronco e desce até o peito quase tocar no chão. Se for difícil, apoia os joelhos.',s:G+H(86,30)+B('M80 34L14 58M78 35V65M14 58V65')}]},
+{g:'Pull',e:[
+{n:'Puxada à frente',t:'Puxa pelos cotovelos, com o peito aberto e sem te inclinares muito para trás.',s:H(50,15)+B('M50 21V50H68V66M50 24L36 16L34 6M50 24L64 16L66 6')+Q('M28 6H72M50 0V6M40 52H64')},
+{n:'Barra fixa',t:'Começa com os braços esticados e puxa o peito em direção à barra, sem balançar. Se ainda não consegues, usa a máquina assistida ou elásticos.',s:H(50,15)+B('M50 21V44L45 56L52 64M50 24L36 14L33 6M50 24L64 14L67 6')+Q('M22 6H78')},
+{n:'Remada com haltere ou barra',t:'Coluna neutra e puxa o peso em direção à anca.',s:G+H(66,20)+B('M62 24L34 40L38 52L36 66M58 26L50 36L54 48')+Q('M50 48H58M50 45V51M58 45V51')},
+{n:'Face pull',t:'Puxa a corda em direção ao rosto com os cotovelos altos e abertos, e junta as omoplatas no fim.',s:G+H(50,12)+B(ST+'M50 22L34 22L42 12M50 22L66 22L58 12')+Q('M42 12H58M58 12L86 8M86 4V12')},
+{n:'Rosca direta',t:'Cotovelos fixos e sem usar as costas para subir o peso.',s:G+H(50,12)+B(ST+'M50 22L44 34V22M50 22L56 34V22')+Q('M36 22H64M36 18V26M64 18V26')},
+{n:'Rosca martelo',t:'Palmas das mãos viradas uma para a outra, cotovelos junto ao corpo e sem balançar o tronco.',s:G+H(50,12)+B(ST+'M50 22L44 34V22M50 22L56 34V22')+Q('M44 18V28M56 18V28M41 18H47M53 18H59M41 28H47M53 28H59')}]},
+{g:'Legs',e:[
+{n:'Agachamento',t:'Joelhos na direção dos pés, coluna neutra e desce até onde te sentires seguro.',s:G+H(44,12)+B('M42 20L36 42H58L50 64H60')+Q('M30 20H54M30 15V25M54 15V25')},
+{n:'Leg press',t:'Pés firmes na plataforma e joelhos sem fechar para dentro.',s:H(14,34)+B('M18 38L30 54L50 42L66 50')+Q('M70 28L66 62M10 44L26 60')},
+{n:'Peso morto romeno',t:'Joelhos ligeiramente dobrados, anca para trás e barra junto às pernas.',s:G+H(64,22)+B('M60 26L32 38L36 52L36 66M58 28L54 54')+Q('M42 54H66M42 49V59M66 49V59')},
+{n:'Passadas',t:'Passos controlados, tronco direito e joelho da frente alinhado com o pé.',s:G+H(50,10)+B('M50 16V40L66 42V64M50 40L34 56L24 64M50 20L46 34M50 20L54 34')},
+{n:'Extensão de pernas',t:'Ajusta a máquina ao teu corpo, estende as pernas sem bater o joelho no fim e desce devagar.',s:H(34,12)+B('M34 18V44H56L78 40')+Q('M24 10V46H54M40 46V66M74 36V46')},
+{n:'Flexão de pernas deitado',t:'Mantém a anca apoiada no banco, puxa o calcanhar em direção ao glúteo e desce com controlo.',s:G+H(14,44)+B('M20 46H62V28')+Q('M10 50H70M16 50V66M64 50V66M58 28H66')},
+{n:'Elevação de gémeos',t:'Sobe o mais alto que conseguires em pontas dos pés, faz uma pequena pausa em cima e desce devagar até sentires o gémeo esticar.',s:G+H(50,8)+B('M50 14V38M50 38L46 56V60M50 38L54 56V60')+Q('M30 64H70M80 50V36M76 40L80 36L84 40')},
+{n:'Hip thrust',t:'Costas apoiadas no banco e pés firmes no chão. Sobe a anca até o corpo ficar em linha e aperta os glúteos em cima.',s:G+H(12,38)+B('M16 41L22 42L50 38L66 38V62')+Q('M6 46H26M12 46V66M22 46V66M44 34H56M44 30V38M56 30V38')}]},
+{g:'Core',e:[
+{n:'Prancha',t:'Cotovelos debaixo dos ombros, corpo em linha reta, abdómen e glúteos contraídos, sem deixar a lombar cair.',s:G+H(84,30)+B('M78 36L14 56V64M76 37V64H88')},
+{n:'Elevação de pernas',t:'Deitado, com a lombar encostada ao chão, sobe as pernas esticadas e desce devagar sem arquear as costas.',s:G+H(14,60)+B('M20 64H52V30M22 66L36 66')}]}
+];
+(function(){var h='',dl='';LIB.forEach(function(g){h+='<h4>'+g.g+'</h4><div class="exg">';g.e.forEach(function(x){h+='<figure class="exc"><svg viewBox="0 0 100 70" role="img" aria-label="Ilustração simples: '+x.n+'">'+x.s+'</svg><figcaption><strong>'+x.n+'</strong><span>'+x.t+'</span></figcaption></figure>';dl+='<option value="'+x.n+'">'});h+='</div>'});
+document.getElementById('libbox').innerHTML=h;document.getElementById('exlist').innerHTML=dl})();
+
+var $=function(i){return document.getElementById(i)};
+function g(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function st(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+function p2(n){return (n<10?'0':'')+n}
+function iso(y,m,d){return y+'-'+p2(m+1)+'-'+p2(d)}
+function todayIso(){var n=new Date();return iso(n.getFullYear(),n.getMonth(),n.getDate())}
+function fmt(s){var a=s.split('-');return a[2]+'/'+a[1]}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+var cm=new Date().getMonth(),cy=new Date().getFullYear();
+function cal(){var set={},box=$('calgrid'),cnt=0,first=new Date(cy,cm,1),n=new Date(cy,cm+1,0).getDate(),off=(first.getDay()+6)%7,t=todayIso(),i,d,k,c;
+g('dom-days',[]).forEach(function(x){set[x]=1});box.innerHTML='';
+['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'].forEach(function(l){box.appendChild(el('b','',l))});
+for(i=0;i<off;i++)box.appendChild(el('span'));
+for(d=1;d<=n;d++){k=iso(cy,cm,d);c=el('span',(set[k]?'on ':'')+(k===t?'td':''),d);if(set[k])cnt++;box.appendChild(c)}
+$('calttl').textContent=first.toLocaleDateString('pt-PT',{month:'long',year:'numeric'});
+$('calcnt').textContent=cnt?'Fechaste o cadeado '+cnt+(cnt===1?' dia':' dias')+' neste mês.':'Ainda nenhum cadeado fechado neste mês. Cada dia é um novo começo.'}
+$('calprev').addEventListener('click',function(){cm--;if(cm<0){cm=11;cy--}cal()});
+$('calnext').addEventListener('click',function(){cm++;if(cm>11){cm=0;cy++}cal()});
+window.addEventListener('domchange',cal);cal();
+function trn(){return g('dom-treino',[])}
+function showLast(){var ex=$('tex').value.trim().toLowerCase(),l=trn().filter(function(e){return e.ex.toLowerCase()===ex})[0];$('tlast').textContent=l?'Último registo: '+l.kg+' kg, '+l.s+'×'+l.r+' ('+fmt(l.d)+'). Tenta subir o peso, as repetições ou as séries aos poucos.':''}
+function tlist(){var L=trn().slice(0,8),b=$('tlist');b.innerHTML='';if(!L.length){b.appendChild(el('p','cap','Ainda não tens registos.'));return}
+L.forEach(function(e,i){var r=el('div','row');r.appendChild(el('span','',fmt(e.d)+' · '+e.ex+': '+e.kg+' kg, '+e.s+'×'+e.r));var x=el('button','mini','Apagar');x.type='button';x.setAttribute('aria-label','Apagar o registo de '+e.ex);x.addEventListener('click',function(){var a=trn();a.splice(i,1);st('dom-treino',a);tlist();showLast()});r.appendChild(x);b.appendChild(r)})}
+$('tsave').addEventListener('click',function(){var ex=$('tex').value.trim(),kg=parseFloat($('tkg').value),s=parseInt($('ts').value,10),r=parseInt($('tr').value,10),m=$('tmsg');
+if(!ex||!(kg>=0)||!(s>0)||!(r>0)){m.textContent='Preenche o exercício, o peso, as séries e as repetições.';return}
+var a=trn();a.unshift({d:todayIso(),ex:ex,kg:kg,s:s,r:r});a=a.slice(0,300);m.textContent=st('dom-treino',a)?'Guardado.':'Não foi possível guardar neste aparelho.';tlist();showLast()});
+$('tex').addEventListener('input',showLast);tlist();
+function pes(){return g('dom-peso',[])}
+function pshow(){var a=pes(),b=$('plist'),l=a.slice(-7),sum=0;b.innerHTML='';
+if(!a.length){$('pavg').textContent='Ainda não tens registos.';return}
+l.forEach(function(e){sum+=e.kg});$('pavg').textContent='Média dos últimos '+l.length+(l.length===1?' registo: ':' registos: ')+(sum/l.length).toFixed(1).replace('.',',')+' kg.';
+l.slice().reverse().forEach(function(e){var r=el('div','row');r.appendChild(el('span','',fmt(e.d)+' · '+String(e.kg).replace('.',',')+' kg'));b.appendChild(r)})}
+$('psave').addEventListener('click',function(){var kg=parseFloat($('pkg').value),m=$('pmsg');
+if(!(kg>=20&&kg<=300)){m.textContent='Indica um peso entre 20 e 300 kg.';return}
+var a=pes().filter(function(e){return e.d!==todayIso()});a.push({d:todayIso(),kg:kg});a.sort(function(x,y){return x.d<y.d?-1:1});a=a.slice(-400);
+m.textContent=st('dom-peso',a)?'Guardado.':'Não foi possível guardar neste aparelho.';pshow()});
+$('pclear').addEventListener('click',function(){if(confirm('Apagar todos os registos de peso?')){try{localStorage.removeItem('dom-peso')}catch(e){}pshow()}});pshow();
+function allData(){var o={},k,i;try{for(i=0;i<localStorage.length;i++){k=localStorage.key(i);if(k&&k.indexOf('dom-')===0)o[k]=localStorage.getItem(k)}}catch(e){}return o}
+$('xexp').addEventListener('click',function(){var j=JSON.stringify({app:'day-one-method',v:1,data:allData()},null,1);$('xta').value=j;$('xta').hidden=false;
+try{var b=new Blob([j],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='day-one-method-dados.json';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}catch(e){}
+$('xmsg').textContent='Dados exportados. Se o ficheiro não descarregar, copia o texto da caixa e guarda-o numa nota.'});
+function doImport(txt){var m=$('xmsg'),o,n=0;try{o=JSON.parse(txt)}catch(e){m.textContent='Esse conteúdo não é válido.';return}
+if(!o||o.app!=='day-one-method'||!o.data){m.textContent='Esse conteúdo não é de uma cópia do Day One Method.';return}
+Object.keys(o.data).forEach(function(k){if(k.indexOf('dom-')===0&&typeof o.data[k]==='string'){try{localStorage.setItem(k,o.data[k]);n++}catch(e){}}});
+m.textContent='Importados '+n+' itens. A recarregar...';setTimeout(function(){location.reload()},900)}
+$('ximp').addEventListener('click',function(){var f=$('xfile').files&&$('xfile').files[0];
+if(f){var r=new FileReader();r.onload=function(){doImport(r.result)};r.readAsText(f)}else if($('xta').value.trim()){doImport($('xta').value)}else{$('xta').hidden=false;$('xmsg').textContent='Escolhe um ficheiro ou cola os dados na caixa e carrega outra vez em Importar.'}});
+var url=location.origin+location.pathname;
+function cp(){var m=$('shmsg');if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){m.textContent='Link copiado.'},function(){m.textContent=url})}else m.textContent=url}
+$('cpbtn').addEventListener('click',cp);
+if(navigator.share){$('shbtn').addEventListener('click',function(){navigator.share({title:'Day One Method',text:'Day One Method: a minha transformação e as ferramentas que usei. Gratuito.',url:url}).catch(function(){})})}else{$('shbtn').hidden=true}
+var FEEDBACK_URL='';
+if(FEEDBACK_URL){$('fbbtn').href=FEEDBACK_URL;[].forEach.call(document.querySelectorAll('[data-fb]'),function(e){e.hidden=false})}
+
 })();
 </script>
 </body>

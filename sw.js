@@ -1,4 +1,4 @@
-const VERSION = 'dom-v2';
+const VERSION = 'dom-v4';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
@@ -19,6 +19,8 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+
+  if (/\.(mp3|m4a|wav|ogg|mp4)$/i.test(url.pathname)) return;
 
   if (url.origin === location.origin && req.mode === 'navigate') {
     e.respondWith(
