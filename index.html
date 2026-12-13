@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Day One Method: a minha transformação, as ferramentas que usei e um sítio para começares o teu Dia 1. Gratuito e sem fins comerciais.">
+<meta name="theme-color" content="#0b1230">
+<meta name="color-scheme" content="light dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Day One">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_PT">
+<meta property="og:title" content="Day One Method: lock in">
+<meta property="og:description" content="A minha transformação, as ferramentas que usei e um sítio para começares o teu Dia 1. Gratuito e sem fins comerciais.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Day One Method: lock in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Newsreader:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f5ff;--ink:#0a1130;--mute:#4a5578;--line:#cfd7f0;--acc:#2441e0;--hot:#ffd23f;--card:#fff;--night:#0b1230;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1022;--ink:#eef1ff;--mute:#a3aed0;--line:#25305a;--acc:#7d92ff;--card:#121a38;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a1022;--ink:#eef1ff;--mute:#a3aed0;--line:#25305a;--acc:#7d92ff;--card:#121a38;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.125rem/1.65 Newsreader,Georgia,serif}
+.wrap{max-width:56rem;margin:0 auto;padding:0 1.25rem}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.05;margin:0}
+.hero{background:var(--night);color:#fff;padding:3rem 0 3.5rem}
+.hero .wrap{display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:center}
+.brand{font:500 1rem "Bricolage Grotesque",system-ui,sans-serif;color:#aab6ee;margin:0 0 .5rem}
+.hero h1{font-weight:800;font-size:clamp(4.2rem,17vw,9.5rem);letter-spacing:-.045em;color:var(--hot)}
+.hero p.lead{font-size:1.3rem;color:#dfe5ff;max-width:30rem;margin:1.1rem 0 1.6rem}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{display:inline-block;background:var(--acc);color:#fff;font:500 1rem "Bricolage Grotesque",system-ui,sans-serif;padding:.9rem 1.5rem;border-radius:.6rem;text-decoration:none;border:0;cursor:pointer}
+.hero .btn{background:var(--hot);color:#0a1130}.hero .btn.alt{background:transparent;color:#fff;border:1.5px solid #5d6bb0}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.lock{width:clamp(7rem,22vw,13rem);height:auto;overflow:visible}
+.lock .sh{fill:none;stroke:var(--hot);stroke-width:9;stroke-linecap:round;transform:translateY(-16px);transition:transform .55s cubic-bezier(.3,1.7,.5,1)}
+.lock.on .sh{transform:none}
+.lock .bd{fill:var(--hot)}.lock .kh{fill:var(--night)}
+.tape{height:16px;background:repeating-linear-gradient(-45deg,var(--hot) 0 16px,var(--night) 16px 32px)}
+.manifest{background:var(--card);border-bottom:1px solid var(--line);padding:1.1rem 0;font:800 clamp(1.1rem,3.6vw,1.5rem) "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+section{padding:3.2rem 0;border-top:1px solid var(--line)}
+section:first-of-type{border-top:0}
+h2{font-weight:800;font-size:clamp(2rem,6vw,2.9rem);letter-spacing:-.02em;margin-bottom:1rem}
+h3{font-weight:500;font-size:1.25rem;margin:0 0 .35rem}
+p{margin:0 0 1rem;max-width:40rem}
+.sub{color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem;margin-top:1.3rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.9rem;padding:1.3rem}
+.card p{margin:0 0 .7rem;color:var(--mute);font-size:1.05rem}.card>:last-child{margin-bottom:0}
+.ic{width:2.2rem;height:2.2rem;fill:none;stroke:var(--acc);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-bottom:.6rem}
+.tl{border-left:4px solid var(--acc);margin:1.5rem 0 0 .6rem;padding-left:1.6rem;display:grid;gap:1.6rem}
+.tl>div{position:relative}
+.tl>div::before{content:"";position:absolute;left:-2.25rem;top:.4rem;width:16px;height:16px;border-radius:50%;background:var(--hot);border:4px solid var(--acc)}
+.tl p{margin:0;color:var(--mute)}
+.cap{font-size:.95rem;color:var(--mute);margin:.7rem 0 0}
+.note{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--hot);border-radius:.7rem;padding:1.1rem 1.25rem;font-size:1.05rem}
+a{color:var(--acc)}
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0}
+.tabs button{font:500 1.05rem "Bricolage Grotesque",system-ui,sans-serif;padding:.55rem 1.1rem;border-radius:2rem;border:1.5px solid var(--acc);background:transparent;color:var(--acc);cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--acc);color:#fff}
+.bar{position:relative;height:2.4rem;background:var(--line);border-radius:.6rem;overflow:hidden}
+.win{position:absolute;top:0;bottom:0;background:var(--hot);transition:left .35s,width .35s}
+.ticks{display:flex;justify-content:space-between;font-size:.9rem;color:var(--mute);margin-top:.3rem}
+.steps{display:flex;align-items:flex-end;gap:.35rem;height:6rem;margin:.9rem 0}
+.steps i{flex:1;background:var(--line);border-radius:.25rem .25rem 0 0;transition:background .25s}
+.steps i.on{background:var(--acc)}.steps i.cur{background:var(--hot)}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.big{font:800 2.2rem "Bricolage Grotesque",system-ui,sans-serif;color:var(--acc);line-height:1.1}
+.gate{display:flex;gap:.7rem;align-items:flex-start;font-size:1rem;margin:.8rem 0}
+.gate input{margin-top:.35rem;accent-color:var(--acc)}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.8rem;margin:.8rem 0}
+.calc label,.fld{display:grid;gap:.3rem;font-size:1rem}
+.calc input,.calc select,.fld input{font:inherit;padding:.65rem;border:1px solid var(--line);border-radius:.5rem;background:var(--bg);color:var(--ink);min-width:0}
+.chk{display:grid;gap:.5rem;margin:.9rem 0}
+.chk label{display:flex;gap:.75rem;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:.6rem;padding:.7rem .9rem;cursor:pointer;font-size:1.05rem}
+.chk input{width:1.25rem;height:1.25rem;accent-color:var(--acc)}
+.lockrow{display:flex;gap:1.1rem;align-items:center}
+.lockrow .lock{width:5.5rem;flex:none}
+.lockrow .lock .bd{fill:var(--acc)}.lockrow .lock .sh{stroke:var(--acc)}.lockrow .lock .kh{fill:var(--card)}
+.lockrow.done .lock .bd{fill:var(--hot)}.lockrow.done .lock .sh{stroke:var(--hot)}
+.wide{grid-column:1/-1}
+.how{counter-reset:s}
+.how .card::before{counter-increment:s;content:"Passo " counter(s);font:500 .95rem "Bricolage Grotesque",system-ui,sans-serif;color:var(--acc);display:block;margin-bottom:.4rem}
+footer{background:var(--night);color:#aab6ee;padding:2.2rem 0 3rem;font-size:.95rem}
+@media (max-width:40rem){.hero .wrap{grid-template-columns:1fr}.lock.big-lock{order:-1;width:7rem}}
+@media (prefers-reduced-motion:reduce){.lock .sh,.win{transition:none}html{scroll-behavior:auto}}
+.week{display:grid;grid-template-columns:repeat(7,minmax(4.4rem,1fr));gap:.4rem;overflow-x:auto;margin:.8rem 0 0;padding-bottom:.3rem}
+.week div{background:var(--bg);border:1px solid var(--line);border-radius:.5rem;padding:.55rem .3rem;text-align:center;font-size:.85rem;line-height:1.25;min-height:4.4rem;color:var(--mute)}
+.week b{display:block;font:500 .9rem "Bricolage Grotesque",system-ui,sans-serif;margin-bottom:.2rem;color:var(--acc)}
+.week .on{background:var(--acc);border-color:var(--acc);color:#fff}.week .on b{color:var(--hot)}
+.brand{font:800 clamp(1.5rem,5.5vw,2.4rem) "Bricolage Grotesque",system-ui,sans-serif;color:#fff;text-transform:uppercase;letter-spacing:.06em;margin:0 0 .9rem;display:flex;align-items:center;gap:.7rem}
+.brand::before{content:"";width:2.6rem;height:.5rem;background:var(--hot);border-radius:.25rem;flex:none}
+#fiz h2{font-size:clamp(2.8rem,10vw,4.6rem);margin-bottom:1.3rem;letter-spacing:-.03em}
+h2 mark{background:var(--hot);color:#0a1130;padding:.02em .22em;border-radius:.2em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 3.5rem)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:1.3rem;overflow-x:auto;padding:.75rem 1.25rem;white-space:nowrap}
+.nav a{color:var(--ink);text-decoration:none;font:500 .95rem "Bricolage Grotesque",system-ui,sans-serif}
+.nav a:hover{color:var(--acc)}
+details{background:var(--card);border:1px solid var(--line);border-radius:.7rem;padding:.9rem 1.1rem;margin:.6rem 0}
+summary{cursor:pointer;font:500 1.1rem "Bricolage Grotesque",system-ui,sans-serif}
+details p{margin:.7rem 0 0;color:var(--mute)}
+.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem 2rem;margin:1rem 0 0}
+.gl dt{font:500 1.1rem "Bricolage Grotesque",system-ui,sans-serif;color:var(--acc)}
+.gl dd{margin:0 0 .4rem;color:var(--mute);font-size:1.05rem}
+.ex h4{font:500 1.05rem "Bricolage Grotesque",system-ui,sans-serif;margin:1rem 0 .3rem;color:var(--acc)}
+.ex p{font-size:1.05rem}
+.alerts,.src{padding-left:1.2rem;max-width:42rem}
+.alerts li,.src li{margin-bottom:.6rem}
+
+[hidden]{display:none!important}
+html{background:var(--night);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,.btn,a,summary,label{-webkit-tap-highlight-color:transparent}
+button,.btn,summary,label{touch-action:manipulation}
+.tabs button,.btn{min-height:44px}
+.nav a{display:inline-block;padding:.4rem 0}
+body::before{background:var(--night)}
+.skip{position:absolute;left:-999px;top:0}
+.skip:focus{left:1rem;top:1rem;z-index:20;background:var(--hot);color:#0a1130;padding:.6rem 1rem;border-radius:.5rem;font:500 1rem "Bricolage Grotesque",system-ui,sans-serif}
+.nojs{padding:1rem;background:var(--hot);color:#0a1130;text-align:center;font:500 1rem "Bricolage Grotesque",system-ui,sans-serif}
+@media (max-width:22rem){.hero h1{font-size:3.6rem}.wrap{padding:0 1rem}}
+@media print{.nav,.tape,.hero .btns,.lock,#instalar,.skip{display:none!important}body,html{background:#fff;color:#000}.hero{background:#fff;color:#000}.hero h1{color:#000}.card,details{break-inside:avoid}}
+</style>
+</head>
+<body>
+<a class="skip" href="#comeca">Saltar para o conteúdo</a>
+<noscript><div class="nojs">Algumas ferramentas precisam de JavaScript ativo.</div></noscript>
+<header class="hero">
+<div class="wrap">
+<div>
+<p class="brand">Day One Method</p>
+<h1>Lock in.</h1>
+<p class="lead">Tudo começou no dia em que olhei para mim e decidi mudar. Esse foi o meu Dia 1. Aqui está o que fiz, as ferramentas que usei e um sítio para começares o teu.</p>
+<div class="btns"><a class="btn" href="#comeca">Começa aqui</a><a class="btn alt" href="#historia">Ler a minha história</a></div>
+</div>
+<svg class="lock big-lock" id="herolock" viewBox="0 0 100 130" aria-hidden="true"><path class="sh" d="M30 62V42a20 20 0 0 1 40 0v20"/><rect class="bd" x="16" y="60" width="68" height="62" rx="10"/><circle class="kh" cx="50" cy="86" r="7"/><rect class="kh" x="47" y="90" width="6" height="16" rx="2"/></svg>
+</div>
+</header>
+<div class="tape" aria-hidden="true"></div>
+<div class="manifest"><div class="wrap">Sem fórmulas mágicas. Sem promessas. Só decisão e rotina.</div></div>
+
+<nav class="nav" aria-label="Secções"><div class="wrap"><a href="#comeca">Começa aqui</a><a href="#historia">História</a><a href="#fiz">O que eu fiz</a><a href="#treino">Treino</a><a href="#ferramentas">Ferramentas</a><a href="#perguntas">Perguntas</a><a href="#glossario">Glossário</a><a href="#alerta">Sinais de alerta</a><a href="#fontes">Fontes</a><a href="#instalar">Instalar</a></div></nav>
+<main class="wrap">
+<section id="comeca">
+<h2>Começa aqui</h2>
+<p>Decidir é o primeiro passo, e ainda nem precisas de mexer na comida nem no treino. Segue esta ordem, ao teu ritmo. Se tens uma doença ou tomas medicação, começa por falar com um médico.</p>
+<div class="grid how">
+<div class="card"><h3>Decide e escreve o teu objetivo</h3><p>Escreve numa frase o que queres alcançar e porquê. Vais precisar de o ter sempre em mente, porque o processo é simples, mas psicologicamente não é fácil.</p></div>
+<div class="card"><h3>Arruma o sono e a água</h3><p>Usa a ferramenta «A que horas me deito?» e põe um lembrete no telemóvel para beberes água ao longo do dia.</p></div>
+<div class="card"><h3>Começa a caminhar</h3><p>Conta os passos com o telemóvel e começa nos 8 000 por dia. Sobe 1 000 por semana, se te sentires bem.</p></div>
+<div class="card"><h3>Escolhe o teu treino</h3><p>Escolhe 3, 4 ou 5 dias na secção de treino. O ginásio ajuda, mas não é o principal, e também podes treinar em casa.</p></div>
+<div class="card"><h3>Organiza a comida</h3><p>Se és adulto e não tens problemas de saúde, podes usar a calculadora como ponto de partida. A janela de comer é opcional.</p></div>
+<div class="card"><h3>Acompanha e ajusta</h3><p>Regista o peso e uma foto, olha para a média da semana e dá tempo ao processo antes de mudares alguma coisa. Se falhares um dia, retoma no seguinte.</p></div>
+</div>
+</section>
+
+<section id="historia">
+<h2>A minha história</h2>
+<p>Sou o Tomás, tenho 18 anos e não sou treinador nem profissional de saúde. Aprendi sozinho, com muito estudo e muitas horas a ver vídeos de médicos e de pessoas ligadas ao exercício físico. Quero ajudar outras pessoas a olharem para o espelho e a sentirem-se mais satisfeitas com o que veem, como eu consegui.</p>
+<div class="tl">
+<div><h3>Aos 16 anos</h3><p>Comecei a treinar no ginásio depois de desistir do futebol. Ia ao ginásio e treinava, mas durante muito tempo não via resultados significativos.</p></div>
+<div><h3>Esforço sem direção</h3><p>Treinava sem plano, fazia mal os exercícios, não comia como devia, não descansava bem e não cuidava de mim. Esforço havia, direção é que não.</p></div>
+<div><h3>O Dia 1</h3><p>Um dia olhei para mim e pensei: tenho de mudar. Deixei de treinar ao acaso e passei a levar a sério o treino, a comida, o sono e o descanso.</p></div>
+<div><h3>Hoje</h3><p>Mantive o ritmo. Ganhei confiança, autoestima, força interior, motivação e saúde, e é isso que quero ajudar outras pessoas a encontrar. Isto foi o que funcionou comigo, e cada pessoa é diferente.</p></div>
+</div>
+</section>
+
+<section id="fiz">
+<h2><mark>O que eu fiz</mark></h2>
+<p class="sub">Isto foi o que estudei e apliquei em mim. Cada pessoa é diferente, e quem tem alguma doença ou problema de saúde deve ser sempre acompanhado por um médico.</p>
+<div class="grid">
+<div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><h3>Sono</h3><p>Defini uma regra de oito horas e meia de sono, depois de fazer vários testes e de ler estudos oficiais. Fazia a última refeição duas horas antes de dormir e deixava de beber água uma hora antes.</p></div>
+<div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/></svg><h3>Treino</h3><p>Fui ao ginásio cinco vezes por semana, com um plano estruturado e atenção à técnica dos exercícios. Treinar sem estrutura foi o meu primeiro erro.</p><p><a href="#treino">Ver a secção de treino</a></p></div>
+<div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h5v-5h5v-5h5V5h3"/></svg><h3>Passos</h3><p>Contei os passos com o telemóvel. Comecei nos 8 000 por dia e subi 1 000 por semana, até aos 15 000 no máximo.</p></div>
+<div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v8a3 3 0 0 0 6 0V3M8 3v18M17 3c-2 2-3 5-3 8h3v10"/></svg><h3>Comida</h3><p>Contei as calorias do dia, repartidas em 30% de proteína, 30% de gordura e 40% de hidratos, e escolhi uma janela de horas para comer. Bebi entre 10 e 12 copos de água por dia e comi um quadrado de chocolate por dia, para a mudança custar menos.</p></div>
+<div class="card wide"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-5 4 4 8-9"/></svg><h3>Acompanhar a evolução</h3><p>Pesava-me todos os dias, tirava fotos e olhava sempre para a média da semana, não para um dia isolado. Se em duas ou três semanas o peso não mexesse, descia 100 calorias e refazia a conta.</p><p>Pesar-se todos os dias não serve a toda a gente. Se isso te causa ansiedade ou te faz pensar demais no assunto, pesa-te menos vezes.</p></div>
+</div>
+</section>
+
+<section id="treino">
+<h2>Treino no ginásio</h2>
+<p class="sub">Ideias gerais para quem está a começar. Não é um plano feito à tua medida, por isso ajusta ao teu corpo e interrompe o treino se sentires dor.</p>
+<div class="grid">
+<div class="card wide"><h3>A minha divisão: push, pull, legs</h3>
+<p>Eu treinava em push, pull e legs, porque foi o que funcionou para mim. Nos dias de push trabalhava o peito, os ombros e os tríceps, nos de pull as costas e os bíceps, e nos de legs as pernas.</p>
+<p>Confesso que nunca fui grande apreciador de treino de pernas, mas tinha de ser, por isso fazia-o na mesma.</p></div>
+
+<div class="card wide"><h3>A tua semana</h3>
+<p>Escolhe quantos dias vais treinar. Os dias de descanso fazem parte do plano.</p>
+<div class="tabs" id="dtabs" role="group" aria-label="Dias de treino"><button type="button" data-d="3" aria-pressed="false">3 dias</button><button type="button" data-d="4" aria-pressed="false">4 dias</button><button type="button" data-d="5" aria-pressed="true">5 dias</button></div>
+<div class="week" id="week"></div>
+<p class="cap" id="wknote"></p></div>
+
+<div class="card wide"><h3>Mapa dos músculos</h3>
+<p>Escolhe um músculo para veres exercícios clássicos e o que ter em atenção na técnica.</p>
+<div class="tabs" id="mus" role="group" aria-label="Músculos"></div>
+<div class="note"><strong>Exercícios clássicos:</strong> <span id="mex"></span><br><strong>Foco na técnica:</strong> <span id="mcue"></span></div></div>
+
+<div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h5v-5h5v-5h5V5h3"/></svg><h3>Sobrecarga progressiva</h3><p>Para o músculo crescer, precisa de um estímulo novo. Vai subindo o peso, as repetições ou as séries aos poucos e anota tudo num caderno ou numa app, para veres que estás a evoluir.</p></div>
+<div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><h3>Técnica antes de carga</h3><p>Um peso menor bem feito vale mais do que um peso maior mal feito. Se a técnica falhar, desce o peso. Se puderes, pede a alguém com formação para ver os teus exercícios.</p></div>
+<div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/></svg><h3>Séries, repetições e descanso</h3><p>Muita gente faz entre 6 e 12 repetições por série, parando um pouco antes de já não conseguir fazer mais, e descansa 1 a 3 minutos entre séries nos exercícios grandes. Vai ajustando com o tempo.</p></div>
+<div class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><h3>Aquecer e recuperar</h3><p>Antes de treinar, 5 a 10 minutos de aquecimento e algumas séries leves do primeiro exercício. Depois, come, bebe água e dorme: é a dormir que o corpo recupera.</p></div>
+
+<div class="card wide ex"><h3>Biblioteca de exercícios</h3>
+<p>Os exercícios principais de cada dia da divisão, com uma dica de técnica. Começa com pouco peso.</p>
+<h4>Push</h4>
+<p><strong>Supino com halteres ou barra.</strong> Omoplatas juntas, pés firmes no chão, desce com controlo até ao peito e empurra.</p>
+<p><strong>Press de ombros com halteres.</strong> Abdómen firme, sem arquear a lombar nem encolher os ombros.</p>
+<p><strong>Elevações laterais.</strong> Peso leve, cotovelos ligeiramente dobrados e sem balançar o corpo.</p>
+<p><strong>Extensão de tríceps na polia.</strong> Cotovelos junto ao corpo e extensão completa.</p>
+<h4>Pull</h4>
+<p><strong>Puxada à frente.</strong> Puxa pelos cotovelos, com o peito aberto e sem te inclinares muito para trás.</p>
+<p><strong>Remada com haltere ou barra.</strong> Coluna neutra e puxa o peso em direção à anca.</p>
+<p><strong>Rosca direta.</strong> Cotovelos fixos e sem usar as costas para subir o peso.</p>
+<h4>Legs</h4>
+<p><strong>Agachamento.</strong> Joelhos na direção dos pés, coluna neutra e desce até onde te sentires seguro.</p>
+<p><strong>Leg press.</strong> Pés firmes na plataforma e joelhos sem fechar para dentro.</p>
+<p><strong>Peso morto romeno.</strong> Joelhos ligeiramente dobrados, anca para trás e barra junto às pernas.</p>
+<p><strong>Passadas.</strong> Passos controlados, tronco direito e joelho da frente alinhado com o pé.</p></div>
+
+<div class="card wide"><h3>A tua sessão locked in</h3>
+<div class="lockrow" id="slrow"><svg class="lock" id="slock" viewBox="0 0 100 130" aria-hidden="true"><path class="sh" d="M30 62V42a20 20 0 0 1 40 0v20"/><rect class="bd" x="16" y="60" width="68" height="62" rx="10"/><circle class="kh" cx="50" cy="86" r="7"/><rect class="kh" x="47" y="90" width="6" height="16" rx="2"/></svg><div><div class="big" id="sltxt">Sessão por fechar</div><p class="cap" style="margin:0">Marca os quatro pontos durante o treino.</p></div></div>
+<div class="chk" id="slchk">
+<label><input type="checkbox"> Aqueci antes de começar</label>
+<label><input type="checkbox"> Fiz boa técnica antes de aumentar o peso</label>
+<label><input type="checkbox"> Anotei os pesos e as repetições</label>
+<label><input type="checkbox"> Descansei entre séries e bebi água</label>
+</div>
+<p class="cap">Se sentires dor aguda, tonturas ou algo estranho, interrompe o treino e fala com um médico.</p></div>
+</div>
+</section>
+
+<section id="ferramentas">
+<h2>Ferramentas</h2>
+<p class="sub">As contas e os hábitos que usei, para fazeres por ti. Ninguém é obrigado a seguir isto.</p>
+<div class="grid">
+
+<div class="card wide" id="lockin">
+<h3>O teu lock in de hoje</h3>
+<div class="lockrow" id="lockrow">
+<svg class="lock" id="daylock" viewBox="0 0 100 130" aria-hidden="true"><path class="sh" d="M30 62V42a20 20 0 0 1 40 0v20"/><rect class="bd" x="16" y="60" width="68" height="62" rx="10"/><circle class="kh" cx="50" cy="86" r="7"/><rect class="kh" x="47" y="90" width="6" height="16" rx="2"/></svg>
+<div><div class="big" id="locktxt">Ainda aberto</div><p class="cap" id="lockcnt" style="margin:0"></p></div>
+</div>
+<div class="chk" id="checklist">
+<label><input type="checkbox" id="c1"> Dormi o que o meu corpo precisa</label>
+<label><input type="checkbox" id="c2"> Treinei ou descansei de propósito</label>
+<label><input type="checkbox" id="c3"> Caminhei o meu objetivo de passos</label>
+<label><input type="checkbox" id="c4"> Comi e bebi água como planeei</label>
+</div>
+<p class="cap">Quando marcas os quatro, o cadeado fecha. Um dia aberto não apaga os outros. Amanhã é outro Dia 1.</p>
+</div>
+
+<div class="card">
+<h3>Escada de passos</h3>
+<p>Arrasta para veres o objetivo de cada semana.</p>
+<div class="steps" id="steps" aria-hidden="true"></div>
+<input type="range" id="wk" min="1" max="8" value="1" aria-label="Semana">
+<div class="big" id="sttxt" style="margin-top:.6rem"></div>
+<p class="cap">Podes parar no número com que te sentires bem. Não precisas de chegar ao último degrau.</p>
+</div>
+
+<div class="card">
+<h3>A que horas me deito?</h3>
+<p>Indica a que horas acordas e a calculadora faz a conta das oito horas e meia.</p>
+<label class="fld">Acordo às<input type="time" id="wake" value="07:00"></label>
+<div class="big" id="bedtxt" style="margin-top:.7rem"></div>
+<p class="cap" id="bedsub"></p>
+</div>
+
+<div class="card wide">
+<h3>A minha janela de comer</h3>
+<p>Além das calorias, controlei a hora a que comia. Comecei com uma janela de 8 horas (16:8) e fui-a reduzindo até às 6 horas (18:6), onde ainda estou. Escolhe uma opção para veres como fica o dia.</p>
+<div class="tabs" role="group" aria-label="Janela de refeições">
+<button type="button" data-f="12" aria-pressed="false">12:12</button><button type="button" data-f="14" aria-pressed="false">14:10</button><button type="button" data-f="16" aria-pressed="true">16:8</button><button type="button" data-f="18" aria-pressed="false">18:6</button>
+</div>
+<div class="bar" aria-hidden="true"><div class="win" id="win"></div></div>
+<div class="ticks" aria-hidden="true"><span>0h</span><span>6h</span><span>12h</span><span>18h</span><span>24h</span></div>
+<p id="wintxt" style="margin:.8rem 0"></p>
+<div class="note">Fazer jejum não é para toda a gente. Não o faças se tens menos de 18 anos, estás grávida, tens diabetes, tomas medicação ou já tiveste problemas com a comida, e fala com um médico antes de experimentar.</div>
+</div>
+
+<div class="card wide" id="calc">
+<h3>Calculadora de calorias e macros</h3>
+<p>É a conta que fiz para mim: o peso em libras multiplicado por 13 dá as calorias do dia, repartidas em 30% de proteína, 30% de gordura e 40% de hidratos. Serve para perder peso. Se não precisas de perder, não a uses.</p>
+<label class="gate"><input type="checkbox" id="gate"> Tenho 18 anos ou mais, não estou grávida nem a amamentar e não tenho doença, tratamento médico nem histórico de problemas com a comida. Se tiver, falo antes com um médico.</label>
+<div class="calc">
+<label>Idade<input type="number" id="age" min="18" max="80"></label>
+<label>Sexo<select id="sex"><option value="m">Masculino</option><option value="f">Feminino</option></select></label>
+<label>Peso (kg)<input type="number" id="kg" min="35" max="250"></label>
+</div>
+<button class="btn" id="go" type="button">Calcular</button>
+<div class="note" id="res" aria-live="polite" style="margin-top:1rem">O resultado aparece aqui.</div>
+<p class="cap">Regra do Tomás: acima dos 35 anos, não se deve comer menos de 50 g de gordura por dia. Se tiveres tonturas, cansaço fora do normal ou a comida te angustiar, interrompe e fala com um médico.</p>
+</div>
+</div>
+</section>
+
+<section id="perguntas">
+<h2>Perguntas frequentes</h2>
+<details><summary>Preciso de ir ao ginásio?</summary><p>Não é obrigatório. Ir ao ginásio ajuda, mas não é o principal.</p></details>
+<details><summary>Posso treinar em casa?</summary><p>Sim. O que importa é a consistência e a técnica, e podes ir aumentando a dificuldade com o tempo.</p></details>
+<details><summary>Quanto tempo demora a ver diferença?</summary><p>No meu caso, ao fim de cerca de um mês sem desistir já via diferenças significativas no corpo. Cada pessoa é diferente, por isso dá tempo ao processo.</p></details>
+<details><summary>E se falhar um dia?</summary><p>O mundo não acaba. Mas mantém sempre o teu objetivo em mente e retoma no dia seguinte. Cada dia pode ser um Dia 1.</p></details>
+<details><summary>É fácil?</summary><p>É simples, mas não é fácil. Psicologicamente, exige muita motivação e força de vontade, e haverá dias em que custa mais.</p></details>
+<details><summary>Posso seguir isto se tiver uma doença ou tomar medicação?</summary><p>Fala primeiro com o teu médico. O que serviu para mim pode não servir para ti.</p></details>
+<details><summary>Tenho de pagar alguma coisa?</summary><p>Não. O Day One Method é gratuito e não tem fins comerciais.</p></details>
+<details><summary>O Tomás é treinador ou nutricionista?</summary><p>Não. Sou um jovem de 18 anos que aprendeu sozinho e partilha o que funcionou comigo.</p></details>
+</section>
+
+<section id="glossario">
+<h2>Glossário</h2>
+<dl class="gl">
+<div><dt>Caloria</dt><dd>Unidade de energia dos alimentos.</dd></div>
+<div><dt>Défice calórico</dt><dd>Comer menos calorias do que o corpo gasta.</dd></div>
+<div><dt>Macros</dt><dd>Proteína, gordura e hidratos de carbono, os três grupos de nutrientes que fornecem calorias.</dd></div>
+<div><dt>Série</dt><dd>Um conjunto de repetições seguidas de um exercício.</dd></div>
+<div><dt>Repetição</dt><dd>Cada vez que fazes o movimento completo.</dd></div>
+<div><dt>Sobrecarga progressiva</dt><dd>Aumentar aos poucos o peso, as repetições ou as séries.</dd></div>
+<div><dt>Hipertrofia</dt><dd>Aumento do tamanho do músculo.</dd></div>
+<div><dt>Push, pull e legs</dt><dd>Divisão de treino: empurrar (peito, ombros, tríceps), puxar (costas, bíceps) e pernas.</dd></div>
+<div><dt>Janela de comer</dt><dd>As horas do dia em que comes. As restantes são de jejum.</dd></div>
+<div><dt>Média semanal</dt><dd>A média dos pesos da semana, que mostra a tendência melhor do que um dia isolado.</dd></div>
+</dl>
+</section>
+
+<section id="como">
+<h2>Como funciona</h2>
+<p>O Day One Method é gratuito e não tem fins comerciais. Não há aulas presenciais nem planos feitos à medida de cada pessoa: é para aprenderes o que fiz e decidires o que fazer com isso.</p>
+<div class="grid how">
+<div class="card"><h3>Aprende</h3><p>Lê a história e as ideias que usei, e vê se alguma serve para ti.</p></div>
+<div class="card"><h3>Experimenta</h3><p>Usa as ferramentas ao teu ritmo. Se algo não te fizer bem, interrompe.</p></div>
+<div class="card"><h3>Fala comigo</h3><p>Em breve no Instagram. Quando a conta estiver ativa, o endereço fica aqui.</p></div>
+</div>
+</section>
+
+<section id="alerta">
+<h2>Sinais de alerta e quando falar com um profissional</h2>
+<p>Interrompe o treino ou a alimentação e fala com um profissional de saúde se tiveres:</p>
+<ul class="alerts"><li>dor aguda, tonturas, desmaios, falta de ar ou dor no peito;</li><li>cansaço fora do normal ou perda de força durante vários dias;</li><li>pensamentos obsessivos com comida, peso ou corpo, ou vontade de esconder o que comes;</li><li>culpa excessiva quando falhas um dia ou comes algo fora do que planeaste.</li></ul>
+<p>Fala com o teu médico antes de mudares a alimentação ou o treino se tens uma doença ou uma lesão, tomas medicação, és menor de idade ou estás grávida. Se comer, o teu corpo ou o peso te angustiam, procura ajuda médica ou psicológica.</p>
+<p>SNS 24: 808 24 24 24. Para saber se um nutricionista está inscrito, consulta o site da Ordem dos Nutricionistas.</p>
+</section>
+
+<section id="fontes">
+<h2>Fontes</h2>
+<p>De onde vêm as ideias deste site:</p>
+<ul class="src">
+<li><strong>A minha experiência.</strong> O que fiz, depois de muito estudo, está descrito neste site. É a minha síntese, e não a recomendação de nenhum médico.</li>
+<li><strong>Doctor Mike Diamonds.</strong> Médico e criador de conteúdo no YouTube. Vi vários vídeos do canal dele, entre eles <a href="https://www.youtube.com/watch?v=IoelXnaJvVc" rel="noopener">«The Fastest Way to 12% Body Fat (At Any Age)»</a>. Ele tem também um programa de coaching pago (Sculpt by Science), e eu não tenho qualquer ligação a ele nem recebo nada.</li>
+<li><strong>Regras minhas.</strong> A regra das 50 g de gordura acima dos 35 anos e as janelas de comer são regras que adotei, e não estão ligadas a nenhum médico em concreto.</li>
+</ul>
+
+</section>
+
+<section id="instalar">
+<h2>Instalar a app</h2>
+<p>O Day One Method funciona no navegador e também pode ser instalado no telemóvel ou no computador, com ícone próprio e a funcionar sem internet.</p>
+<button class="btn" id="installbtn" type="button" hidden>Instalar agora</button>
+<div class="grid" id="installhelp">
+<div class="card"><h3>iPhone e iPad</h3><p>Abre este site no Safari, toca no botão de partilha e escolhe «Adicionar ao ecrã principal».</p></div>
+<div class="card"><h3>Android</h3><p>No Chrome, abre o menu dos três pontos e escolhe «Instalar app» ou «Adicionar ao ecrã inicial».</p></div>
+<div class="card"><h3>Computador</h3><p>No Chrome ou no Edge, clica no ícone de instalar na barra de endereço. No Safari do Mac, usa «Ficheiro» e «Adicionar ao Dock».</p></div>
+</div>
+<p class="cap" id="installed" hidden>Já estás a usar a app instalada.</p>
+</section>
+
+<section id="privacidade">
+<h2>Privacidade</h2>
+<p>Este site não tem contas, não pede dados pessoais e não tem publicidade. A checklist e a contagem de dias ficam guardadas apenas no teu telemóvel ou computador, e os valores que escreves na calculadora e na ferramenta do sono não são enviados nem guardados. Os tipos de letra são carregados a partir do Google Fonts. Se instalares a app, uma cópia do site fica guardada no teu dispositivo para funcionar sem internet.</p>
+</section>
+
+<section id="aviso">
+<div class="note"><strong>Aviso importante.</strong> O Day One Method não é um serviço de treino, de nutrição nem de saúde. Quem o gere não é treinador certificado nem nutricionista. O conteúdo é informativo e baseado numa experiência pessoal, que pode não servir a todas as pessoas. Não substitui o aconselhamento de profissionais de saúde.</div>
+</section>
+</main>
+<div class="tape" aria-hidden="true"></div>
+<footer><div class="wrap"><strong style="color:#fff;font-size:1.15rem">Day One Method</strong>. Gratuito e sem fins comerciais, feito para ajudar. Decide hoje. Repete amanhã.</div></footer>
+
+<script>
+(function(){var $=function(i){return document.getElementById(i)},rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+setTimeout(function(){$('herolock').classList.add('on')},rm?0:700);
+var st=$('steps'),sh='';for(var i=0;i<8;i++)sh+='<i style="height:'+(45+i*8)+'%"></i>';st.innerHTML=sh;
+function wk(){var n=+$('wk').value;[].forEach.call(st.children,function(b,i){b.className=i+1<n?'on':i+1===n?'cur':''});
+$('sttxt').textContent='Semana '+n+': '+(7+n)+' 000 passos por dia'}
+$('wk').addEventListener('input',wk);wk();
+function hm(m){m=((m%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
+function bed(){var v=$('wake').value.split(':');if(v.length<2)return;var w=+v[0]*60+ +v[1],b=w-510;
+$('bedtxt').textContent='Deita-te às '+hm(b);$('bedsub').textContent='Última refeição às '+hm(b-120)+' e última água às '+hm(b-60)+'.'}
+$('wake').addEventListener('input',bed);bed();
+var tabs=document.querySelectorAll('.tabs button');
+function win(f){var e=24-f,s=20-e;$('win').style.left=(s/24*100)+'%';$('win').style.width=(e/24*100)+'%';
+$('wintxt').textContent='Comes das '+s+'h às 20h ('+e+' horas) e fazes '+f+' horas de jejum.';
+tabs.forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.f===f))})}
+tabs.forEach(function(b){b.addEventListener('click',function(){win(+b.dataset.f)})});win(16);
+$('go').addEventListener('click',function(){var r=$('res');
+if(!$('gate').checked){r.textContent='Confirma primeiro a caixa acima.';return}
+var a=+$('age').value,w=+$('kg').value,m=$('sex').value==='m';
+if(!(a>=18&&a<=80&&w>=35&&w<=250)){r.textContent='Confirma os valores: idade entre 18 e 80 anos e peso entre 35 e 250 kg.';return}
+var want=w*2.20462*13,fl=m?1500:1200,k=Math.max(want,fl),p=k*.3/4,f=k*.3/9,c=k*.4/4,up=false;
+if(a>35&&f<50){f=50;c=Math.max(0,(k-p*4-450)/4);up=true}
+r.innerHTML='<div class="big">'+Math.round(k)+' kcal por dia</div>Proteína: '+Math.round(p)+' g. Gordura: '+Math.round(f)+' g. Hidratos: '+Math.round(c)+' g.'+(want<fl?'<br>Ajustei o valor para não ficares abaixo de um mínimo seguro. Para comer menos do que isto é preciso acompanhamento profissional.':'')+(up?'<br>Subi a gordura para 50 g por causa da regra dos 35 anos.':'');});
+var d=new Date().toISOString().slice(0,10),k1='dom-'+d,sv={},days=[];
+try{sv=JSON.parse(localStorage.getItem(k1)||'{}');days=JSON.parse(localStorage.getItem('dom-days')||'[]')}catch(e){}
+var bx=document.querySelectorAll('#checklist input');
+function upd(){var all=[].every.call(bx,function(b){return b.checked}),i=days.indexOf(d);
+if(all&&i<0)days.push(d);if(!all&&i>=0)days.splice(i,1);
+$('daylock').classList.toggle('on',all);$('lockrow').classList.toggle('done',all);
+$('locktxt').textContent=all?'Locked in':'Ainda aberto';
+$('lockcnt').textContent=days.length?'Dias em que fechaste o cadeado neste telemóvel: '+days.length:'Marca os quatro hábitos para fechar o cadeado.';
+try{localStorage.setItem(k1,JSON.stringify(sv));localStorage.setItem('dom-days',JSON.stringify(days))}catch(e){}}
+[].forEach.call(bx,function(b){b.checked=!!sv[b.id];b.addEventListener('change',function(){sv[b.id]=b.checked;upd()})});upd();
+var PL={3:{0:'Corpo inteiro',2:'Corpo inteiro',4:'Corpo inteiro'},4:{0:'Superior',1:'Inferior',3:'Superior',4:'Inferior'},5:{0:'Empurrar',1:'Puxar',2:'Pernas',3:'Superior',4:'Inferior'}};
+var NT={3:'Corpo inteiro três vezes: cada músculo é trabalhado várias vezes por semana. É uma boa opção para começar.',4:'Superior e inferior duas vezes cada: o tronco e os braços num dia, as pernas no outro.',5:'Empurrar (push) é peito, ombros e tríceps. Puxar (pull) é costas e bíceps. Depois vêm as pernas (legs), e um dia superior e outro inferior.'};
+function wkPlan(n){var w=$('week');w.innerHTML='';['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'].forEach(function(d,i){var t=PL[n][i],e=document.createElement('div'),b=document.createElement('b');b.textContent=d;e.appendChild(b);e.appendChild(document.createTextNode(t||'Descanso'));if(t)e.className='on';w.appendChild(e)});
+$('wknote').textContent=NT[n];[].forEach.call($('dtabs').children,function(b){b.setAttribute('aria-pressed',String(+b.dataset.d===n))})}
+[].forEach.call($('dtabs').children,function(b){b.addEventListener('click',function(){wkPlan(+b.dataset.d)})});wkPlan(5);
+var M={'Peito':['Supino com barra ou halteres, aberturas, flexões.','Omoplatas juntas e para baixo, pés firmes no chão e descida controlada.'],'Costas':['Puxada à frente, remada com barra ou halteres, barra fixa.','Puxa pelos cotovelos e não pelas mãos, com o peito aberto.'],'Ombros':['Press de ombros com halteres, elevações laterais, face pull.','Não encolhas os ombros e mantém o abdómen firme.'],'Bíceps':['Rosca direta, rosca martelo.','Cotovelos junto ao corpo e sem balançar as costas.'],'Tríceps':['Extensão na polia, fundos, press francês.','Cotovelos parados e extensão completa no fim.'],'Pernas':['Agachamento, leg press, passadas, peso morto romeno, extensão e flexão de pernas.','Joelhos na direção dos pés, coluna neutra e descida com controlo.'],'Core':['Prancha, elevação de pernas, rotações com polia.','Respira normalmente e não deixes a zona lombar ceder.']};
+var mp=$('mus');
+function selM(k){[].forEach.call(mp.children,function(b){b.setAttribute('aria-pressed',String(b.textContent===k))});$('mex').textContent=M[k][0];$('mcue').textContent=M[k][1]}
+Object.keys(M).forEach(function(k){var b=document.createElement('button');b.type='button';b.textContent=k;b.addEventListener('click',function(){selM(k)});mp.appendChild(b)});selM('Peito');
+var sb=document.querySelectorAll('#slchk input');
+function su(){var all=[].every.call(sb,function(b){return b.checked});$('slock').classList.toggle('on',all);$('slrow').classList.toggle('done',all);$('sltxt').textContent=all?'Sessão locked in':'Sessão por fechar'}
+[].forEach.call(sb,function(b){b.addEventListener('change',su)});su();
+})();
+</script>
+<script>
+(function(){var $=function(i){return document.getElementById(i)},dp=null;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;$('installbtn').hidden=false});
+$('installbtn').addEventListener('click',function(){if(!dp)return;dp.prompt();dp.userChoice.then(function(){dp=null;$('installbtn').hidden=true},function(){})});
+window.addEventListener('appinstalled',function(){$('installbtn').hidden=true});
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone){$('installhelp').hidden=true;$('installed').hidden=false}
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+})();
+</script>
+</body>
+</html>
